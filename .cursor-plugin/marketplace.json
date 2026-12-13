@@ -1,0 +1,18 @@
+{
+  "name": "rivelant",
+  "owner": {
+    "name": "Rivelant",
+    "email": "support@rivelant.com"
+  },
+  "metadata": {
+    "description": "Rivelant's official Cursor plugin marketplace."
+  },
+  "plugins": [
+    {
+      "name": "rivelant",
+      "source": "plugins/rivelant",
+      "version": "1.1.0",
+      "description": "Ground your AI assistant in live SEO and AI search visibility (AEO) data: keyword and competitor research, backlinks, site audits, Search Console and GA4, AEO Demand Maps, Topic Maps, and Autopilot campaigns. Starts with a one-time 600-credit signup trial and unified integer Credits."
+    }
+  ]
+}

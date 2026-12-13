@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rivelant": {
+      "type": "http",
+      "url": "https://app.rivelant.com/mcp"
+    }
+  }
+}

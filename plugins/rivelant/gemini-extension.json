@@ -1,0 +1,10 @@
+{
+  "name": "rivelant",
+  "version": "1.1.0",
+  "description": "Research keywords and competitors, audit sites, track rankings and AI search visibility (AEO), manage Topic Maps and Autopilot campaigns, and use connected Search Console and GA4 data. Starts with a one-time 600-credit signup trial and unified integer Credits.",
+  "mcpServers": {
+    "rivelant": {
+      "httpUrl": "https://app.rivelant.com/mcp"
+    }
+  }
+}

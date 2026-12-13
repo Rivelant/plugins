@@ -1,0 +1,34 @@
+{
+  "name": "rivelant",
+  "version": "1.1.0",
+  "description": "Research keywords and competitors, audit sites, track rankings and AI search visibility (AEO), manage Topic Maps and Autopilot campaigns, and use connected Search Console and GA4 data. Starts with a one-time 600-credit signup trial and unified integer Credits.",
+  "author": {
+    "name": "Rivelant",
+    "email": "support@rivelant.com"
+  },
+  "homepage": "https://rivelant.com",
+  "repository": "https://github.com/Rivelant/plugins",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "aeo",
+    "geo",
+    "ai-visibility",
+    "ai-search",
+    "autopilot",
+    "mcp",
+    "keyword-research",
+    "competitor-research",
+    "serp",
+    "site-audit",
+    "backlinks",
+    "search-console",
+    "google-analytics",
+    "rank-tracking",
+    "topic-map",
+    "local-seo"
+  ],
+  "logo": "https://rivelant.com/rivelant-mark.png",
+  "skills": "skills",
+  "mcpServers": ".mcp.json"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.rivelant/rivelant",
+  "title": "Rivelant",
+  "description": "SEO & AI search visibility (AEO) MCP: research, audits, Search Console, GA4, and Autopilot.",
+  "version": "1.1.0",
+  "websiteUrl": "https://rivelant.com",
+  "repository": {
+    "url": "https://github.com/Rivelant/plugins",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://rivelant.com/rivelant-mark.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.rivelant.com/mcp"
+    }
+  ]
+}

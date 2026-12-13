@@ -1,0 +1,896 @@
+{
+  "schemaVersion": "1.0.0",
+  "pluginVersion": "1.1.0",
+  "mcpUrl": "https://app.rivelant.com/mcp",
+  "totalTools": 103,
+  "defaultRegisteredTools": 94,
+  "featureGatedTools": 9,
+  "groups": [
+    {
+      "id": "account-and-projects",
+      "label": "Account & Projects",
+      "toolCount": 7
+    },
+    {
+      "id": "keywords-and-serps",
+      "label": "Keywords & SERPs",
+      "toolCount": 7
+    },
+    {
+      "id": "competitors-and-backlinks",
+      "label": "Competitors, Domains & Backlinks",
+      "toolCount": 6
+    },
+    {
+      "id": "ai-visibility-tracking",
+      "label": "AI Visibility Tracking & Prompt Research",
+      "toolCount": 14
+    },
+    {
+      "id": "aeo-demand-and-questions",
+      "label": "AEO Demand Map, Question Radar & Prompt Explorer",
+      "toolCount": 8
+    },
+    {
+      "id": "rank-tracking",
+      "label": "Rank Tracking",
+      "toolCount": 7
+    },
+    {
+      "id": "local-seo",
+      "label": "Local SEO & Google Maps",
+      "toolCount": 9
+    },
+    {
+      "id": "google-search-and-analytics",
+      "label": "Search Console & Google Analytics (GA4)",
+      "toolCount": 6
+    },
+    {
+      "id": "site-audits",
+      "label": "Technical Site Audits",
+      "toolCount": 6
+    },
+    {
+      "id": "reports-and-templates",
+      "label": "Reports, Sharing & Templates",
+      "toolCount": 8
+    },
+    {
+      "id": "autopilot-and-campaigns",
+      "label": "Autopilot, Campaigns, Drafts & Inbox",
+      "toolCount": 21
+    },
+    {
+      "id": "topic-authority-map",
+      "label": "Topic Authority Map",
+      "toolCount": 4
+    }
+  ],
+  "tools": [
+    {
+      "name": "whoami",
+      "title": "Who am I",
+      "group": "account-and-projects",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Confirms the connected Rivelant account, server mode, token scopes, the product lines the organization has (AEO Agent: AI answers; SEO Agent: Google), and current credit balance when the user asks..."
+    },
+    {
+      "name": "list_projects",
+      "title": "List projects",
+      "group": "account-and-projects",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Lists the user's projects."
+    },
+    {
+      "name": "create_project",
+      "title": "Create project",
+      "group": "account-and-projects",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Create a new project in the user's organization."
+    },
+    {
+      "name": "research_project_website",
+      "title": "Research project website",
+      "group": "account-and-projects",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Fill missing project basics, business competitors, and Prompt Research topics using saved context and verified website pages."
+    },
+    {
+      "name": "save_project_website_setup",
+      "title": "Save reviewed website setup",
+      "group": "account-and-projects",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Fill missing website domain, business overview, and competitors after the user confirms setup."
+    },
+    {
+      "name": "get_project_context",
+      "title": "Get project context",
+      "group": "account-and-projects",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Reads a project's shared memory: business overview, current goal, positioning, writing preferences, custom sections, competitors, key pages, and the recent research log."
+    },
+    {
+      "name": "update_project_context",
+      "title": "Update project context",
+      "group": "account-and-projects",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Adds, edits, or deletes a project's shared memory so the app and other agents see it."
+    },
+    {
+      "name": "list_saved_keywords",
+      "title": "List saved keywords",
+      "group": "keywords-and-serps",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Lists keywords saved to a project (with cached metrics like search volume, difficulty, CPC, and tags if available)."
+    },
+    {
+      "name": "remove_saved_keywords",
+      "title": "Remove saved keywords",
+      "group": "keywords-and-serps",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Permanently deletes keywords from a project's saved-keywords list by their row ID."
+    },
+    {
+      "name": "research_keywords",
+      "title": "Research keywords (bulk)",
+      "group": "keywords-and-serps",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Research keyword data (search volume, difficulty, CPC, related ideas) for 1-5 seed keywords in one call."
+    },
+    {
+      "name": "save_keywords",
+      "title": "Save keywords",
+      "group": "keywords-and-serps",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Save keywords to a project's saved-keywords list."
+    },
+    {
+      "name": "get_domain_overview",
+      "title": "Get domain overview",
+      "group": "competitors-and-backlinks",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Returns a high-level view of a domain's organic footprint: estimated organic traffic, organic keyword count, backlinks, and referring domains."
+    },
+    {
+      "name": "get_domain_keyword_suggestions",
+      "title": "Get domain keyword opportunities",
+      "group": "competitors-and-backlinks",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Returns the organic keywords a domain ranks for, including position and available metrics."
+    },
+    {
+      "name": "get_backlinks_overview",
+      "title": "Get backlinks overview",
+      "group": "competitors-and-backlinks",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Returns a backlinks profile summary (total backlinks, referring domains, top referring domains)."
+    },
+    {
+      "name": "get_backlinks_profile",
+      "title": "Get backlinks profile",
+      "group": "competitors-and-backlinks",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Returns one bounded page of detailed backlink rows for a domain or page: linking URLs, target URLs, anchors, dofollow/nofollow, authority/spam signals, and lost/broken status."
+    },
+    {
+      "name": "get_serp_results",
+      "title": "Get Google SERP results",
+      "group": "keywords-and-serps",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Fetch live Google organic search results for 1-10 keywords."
+    },
+    {
+      "name": "search_serp_locations",
+      "title": "Search SERP locations",
+      "group": "keywords-and-serps",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Find the exact location name of a city, county, or region."
+    },
+    {
+      "name": "get_ai_visibility_tracker",
+      "title": "Get AI visibility tracker",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read AI tracking setup, topics, exact prompts, the project-context brand and competitors that answers are matched against, engine/country capabilities, and recent runs."
+    },
+    {
+      "name": "get_demand_map",
+      "title": "Get AEO demand map",
+      "group": "aeo-demand-and-questions",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read the project's 4-layer AEO Demand Map (Personas -> Scenarios -> Search Intents -> Optimization Units) with per-unit visibility, prompts, real demand evidence counts, and content/third-party work."
+    },
+    {
+      "name": "draw_demand_map",
+      "title": "Generate AEO demand map",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Generate or regenerate the project's AEO Demand Map (Personas -> Scenarios -> Search Intents) from brand context and competitors."
+    },
+    {
+      "name": "edit_demand_map",
+      "title": "Edit AEO demand map",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Create, edit, or archive a persona, usage scenario, or search intent node in the project's AEO Demand Map."
+    },
+    {
+      "name": "activate_demand_units",
+      "title": "Activate or pause AEO optimization units",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Activate selected demand-map intents into weekly AI tracking (or pause an active unit)."
+    },
+    {
+      "name": "list_ai_question_candidates",
+      "title": "List AI question candidates",
+      "group": "aeo-demand-and-questions",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "The questions people ask AI about what the business sells that Rivelant offers to track, best first, each with its proof: the site's Search Console impressions and place for the search (impressions..."
+    },
+    {
+      "name": "look_for_ai_questions",
+      "title": "Look for AI questions",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Look for the questions people ask AI about the business again, in its primary market: the site's Search Console searches that ask something and the questions AI checks raised (free)."
+    },
+    {
+      "name": "track_ai_questions",
+      "title": "Track AI questions",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Track the picked questions of list_ai_question_candidates (track: their ids) in the AI tracker, and dismiss others (dismiss) so they are not offered again."
+    },
+    {
+      "name": "explore_prompt",
+      "title": "Explore an AI prompt",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Ask one prompt in ChatGPT, or compare answers from selected AI models."
+    },
+    {
+      "name": "generate_ai_visibility_prompts",
+      "title": "Generate AI tracking prompts",
+      "group": "ai-visibility-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Generate editable topic and prompt suggestions from shared Project context."
+    },
+    {
+      "name": "research_ai_visibility_prompts",
+      "title": "Research AI prompts",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Find questions about a keyword with ChatGPT's answers to them (US English data only)."
+    },
+    {
+      "name": "complete_ai_research_setup",
+      "title": "Complete AI research setup",
+      "group": "ai-visibility-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Give a project with a saved website its Prompt Research keywords."
+    },
+    {
+      "name": "save_ai_visibility_tracker",
+      "title": "Save AI visibility tracker",
+      "group": "ai-visibility-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Bulk create or patch AI tracking prompts, their topics, engines, country, and language."
+    },
+    {
+      "name": "estimate_ai_visibility_cost",
+      "title": "Estimate AI visibility cost",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Estimate one scheduled check, one-off check, and the monthly credit cost of a daily, weekly, or monthly schedule without collecting answers."
+    },
+    {
+      "name": "set_ai_visibility_schedule",
+      "title": "Set AI visibility schedule",
+      "group": "ai-visibility-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Enable daily, weekly, or monthly AI tracking, change the cadence or run time, or pause future checks."
+    },
+    {
+      "name": "run_ai_visibility_check",
+      "title": "Run AI visibility check",
+      "group": "ai-visibility-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Start an explicitly approved one-off paid AI check, preserving the schedule."
+    },
+    {
+      "name": "get_ai_visibility_run",
+      "title": "Get AI visibility run",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read AI run progress: completed, failed, and pending answer counts, and the recommended next poll interval."
+    },
+    {
+      "name": "get_ai_visibility_results",
+      "title": "Get AI visibility results",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "For a normal review make one run-wide call with these top-level arguments (there is no filters object): runId null (or a manual run's runId), topic null, engines null, promptId null, cursor null, c..."
+    },
+    {
+      "name": "get_ai_visibility_answer",
+      "title": "Get AI visibility answer",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read one retained exact prompt and answer, where each brand is mentioned, and the pages the answer cites, with the requested collection market."
+    },
+    {
+      "name": "get_ai_visibility_sources",
+      "title": "Get AI visibility sources",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "For a normal review make one run-wide call using the result runId and these top-level arguments (there is no filters object): topic null, engines null, promptId null, cursor null, competitorGap fal..."
+    },
+    {
+      "name": "get_ai_visibility_trend",
+      "title": "Get AI visibility trend",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Answer whether AI visibility is improving or declining."
+    },
+    {
+      "name": "export_ai_visibility_data",
+      "title": "Export AI visibility data",
+      "group": "ai-visibility-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Create a private project-authorized CSV or JSON download of retained AI visibility observations in the requested scope."
+    },
+    {
+      "name": "create_rank_tracker",
+      "title": "Create rank tracker",
+      "group": "rank-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Create a rank tracking configuration for a project."
+    },
+    {
+      "name": "get_rank_tracker",
+      "title": "Get rank tracker",
+      "group": "rank-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read-only access to rank tracker configs and their latest results."
+    },
+    {
+      "name": "add_rank_tracking_keywords",
+      "title": "Add rank tracking keywords",
+      "group": "rank-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Add keywords to an existing rank tracker."
+    },
+    {
+      "name": "remove_rank_tracking_keywords",
+      "title": "Remove rank tracking keywords",
+      "group": "rank-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Stop tracking keywords by their trackingKeywordId."
+    },
+    {
+      "name": "pin_rank_tracking_keywords",
+      "title": "Pin rank tracking keywords",
+      "group": "rank-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Pin or unpin tracked keywords by their trackingKeywordId."
+    },
+    {
+      "name": "estimate_rank_tracker_cost",
+      "title": "Estimate rank tracker cost",
+      "group": "rank-tracking",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Estimate rank tracker cost without spending credits or starting a check."
+    },
+    {
+      "name": "run_rank_tracker",
+      "title": "Run rank tracker",
+      "group": "rank-tracking",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Start an explicit live rank check for every keyword and configured device."
+    },
+    {
+      "name": "get_ranked_keywords",
+      "title": "Get ranked keywords",
+      "group": "competitors-and-backlinks",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Returns market-specific keyword, URL, rank, search volume, CPC, intent, and traffic rows for a domain or page."
+    },
+    {
+      "name": "find_serp_competitors",
+      "title": "Find SERP competitors",
+      "group": "competitors-and-backlinks",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Compares domains competing in Google results for a supplied keyword set in a country-level market."
+    },
+    {
+      "name": "search_local_businesses",
+      "title": "Search local businesses",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Searches local business listings near a coordinate, with optional rating, review-count, and claimed-status filters."
+    },
+    {
+      "name": "get_local_serp_results",
+      "title": "Get local SERP results",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Fetches one Google Maps or Local Finder SERP near a coordinate."
+    },
+    {
+      "name": "get_google_business_questions",
+      "title": "Get Google business questions",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Fetches Google Business Profile questions and answers for one business (by businessName, cid, or placeId) near a coordinate."
+    },
+    {
+      "name": "get_business_profile",
+      "title": "Get business profile",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Reads one Google Business Profile: categories, rating and review count, rating breakdown, address, phone, website, claimed status, opening hours, and photo count."
+    },
+    {
+      "name": "get_business_reviews",
+      "title": "Get business reviews",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Collects Google reviews for a business, with rating, author, text, and whether the owner replied."
+    },
+    {
+      "name": "get_business_updates",
+      "title": "Get business updates",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Collects the posts (updates, offers, events) published on a Google Business Profile."
+    },
+    {
+      "name": "list_business_categories",
+      "title": "List business categories",
+      "group": "local-seo",
+      "readOnly": true,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Lists the Google Business categories the data provider recognizes, ranked by how many businesses use them."
+    },
+    {
+      "name": "get_local_rank_grid",
+      "title": "Get local rank grid",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Runs one Google Maps search per point of a square grid around a coordinate and reports where the target business ranks at each point — plus each point's result count and #1 business — revealing how..."
+    },
+    {
+      "name": "add_local_store",
+      "title": "Add a store",
+      "group": "local-seo",
+      "readOnly": false,
+      "featureGate": "LOCAL_ONLINE",
+      "summary": "Add the business's store on Google Maps to the project, as the app does: Rivelant looks it up on Google once by its name (charged as credits; again within a week is free), keeps its address and map..."
+    },
+    {
+      "name": "get_keyword_metrics",
+      "title": "Get keyword metrics",
+      "group": "keywords-and-serps",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Hydrate up to 700 known keywords with search volume, keyword difficulty (KD), search intent, CPC, competition, and monthly trends in a single call."
+    },
+    {
+      "name": "get_search_console_performance",
+      "title": "Get Google Search Console performance",
+      "group": "google-search-and-analytics",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Query the connected Search Console property's Search Analytics: clicks, impressions, CTR, and average position by query/page/country/device/date."
+    },
+    {
+      "name": "inspect_urls",
+      "title": "Inspect URLs in Google Search Console",
+      "group": "google-search-and-analytics",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read Google Search Console's existing index status for up to 10 URLs of the connected property: index/coverage state, last crawl time, Google-selected vs declared canonical, and mobile/rich-results..."
+    },
+    {
+      "name": "get_google_analytics_report",
+      "title": "Get Google Analytics report",
+      "group": "google-search-and-analytics",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Run one fixed GA4 report on the project's connected Google Analytics property: landing_pages, page_performance, key_events, traffic_acquisition, ecommerce_performance, site_search or audience_break..."
+    },
+    {
+      "name": "get_search_opportunities",
+      "title": "Get search opportunities",
+      "group": "google-search-and-analytics",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Join Search Console pages ranking in positions 4–20 with GA4 organic landing-page outcomes, then score matched opportunities by demand, business value, and reachability."
+    },
+    {
+      "name": "get_google_analytics_organic_overview",
+      "title": "Get Google Analytics organic overview",
+      "group": "google-search-and-analytics",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Answer whether organic traffic is improving with top-line sessions, users, engagement, key events, transactions, revenue, an equal-length previous-period comparison, and a daily or weekly trend."
+    },
+    {
+      "name": "get_google_analytics_measurement_health",
+      "title": "Get Google Analytics measurement health",
+      "group": "google-search-and-analytics",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Diagnose the connected property's data streams, web measurement IDs, enhanced-measurement settings, key events, and custom definitions."
+    },
+    {
+      "name": "run_site_audit",
+      "title": "Run site audit",
+      "group": "site-audits",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Start a site audit: crawls the site (robots.txt-aware, same-origin), checks every page for SEO issues (broken links, duplicate/missing titles and descriptions, redirect chains, orphan pages, canoni..."
+    },
+    {
+      "name": "list_site_audits",
+      "title": "List site audits",
+      "group": "site-audits",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Lists this project's site audits with IDs, URLs, status, page counts, and dates, newest first."
+    },
+    {
+      "name": "delete_site_audit",
+      "title": "Delete site audit",
+      "group": "site-audits",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Permanently deletes one site audit and its crawled pages, issues, and Lighthouse results, freeing audit capacity."
+    },
+    {
+      "name": "get_audit_status",
+      "title": "Get site audit status",
+      "group": "site-audits",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Check the progress of a site audit (phase, pages crawled, Lighthouse progress)."
+    },
+    {
+      "name": "get_audit_issues",
+      "title": "Get site audit issues",
+      "group": "site-audits",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read the prioritized issue report from a completed site audit."
+    },
+    {
+      "name": "get_audit_pages",
+      "title": "Get site audit pages",
+      "group": "site-audits",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "List crawled pages from a site audit with per-page SEO data (status, title, description, word count, indexability, crawl depth, link counts)."
+    },
+    {
+      "name": "save_report",
+      "title": "Save report",
+      "group": "reports-and-templates",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Saves a finished HTML report to this project, where anyone in the workspace can read and print it."
+    },
+    {
+      "name": "list_reports",
+      "title": "List reports",
+      "group": "reports-and-templates",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Lists this project's saved reports, newest update first: id, title, skill, who saved it, when, and a short summary preview."
+    },
+    {
+      "name": "get_report",
+      "title": "Get report",
+      "group": "reports-and-templates",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Reads one saved report: title, skill, attribution, size, the full summary, and shareUrl (null when private or public sharing is unavailable on this deployment)."
+    },
+    {
+      "name": "set_report_sharing",
+      "title": "Set report sharing",
+      "group": "reports-and-templates",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Enables or revokes public sharing for one saved report."
+    },
+    {
+      "name": "delete_report",
+      "title": "Delete report",
+      "group": "reports-and-templates",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Permanently deletes one saved report and makes its shared link unavailable."
+    },
+    {
+      "name": "list_report_templates",
+      "title": "List report templates",
+      "group": "reports-and-templates",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Lists this project's report templates."
+    },
+    {
+      "name": "save_report_template",
+      "title": "Save report template",
+      "group": "reports-and-templates",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Saves a reusable report brief to this project."
+    },
+    {
+      "name": "delete_report_template",
+      "title": "Delete report template",
+      "group": "reports-and-templates",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Permanently deletes one reusable report template from this project."
+    },
+    {
+      "name": "get_workbench",
+      "title": "Get workbench",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Start here for a project: everything waiting for the owner's decision, most urgent first (inbox: the required setup not done yet, a failed payment, which only the owner fixes at its url, broken con..."
+    },
+    {
+      "name": "list_campaigns",
+      "title": "List campaigns",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "The project's campaigns at work (competitor, quick-win, keyword): researching, ready or failed, newest first, with their status and how many targets are open."
+    },
+    {
+      "name": "get_campaign",
+      "title": "Get campaign",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "One campaign's board: each target with its column (open, writing, review, accepting, observing, settled), stage, next action, who works on it and its clicks once live, plus the funnel summary and t..."
+    },
+    {
+      "name": "get_campaign_target",
+      "title": "Get campaign target",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "One campaign target in full: its keyword and stage, the current round (who works on it, its state, the day-28 result once due, what autopilot decided), the article (version, head revision, public U..."
+    },
+    {
+      "name": "create_quick_win_campaign",
+      "title": "Create quick-win campaign",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Start a market's free quick-win campaign from Search Console: its pages ranking 8–20 and rarely clicked become targets to update or retitle, researched where that market searches."
+    },
+    {
+      "name": "create_keyword_campaign",
+      "title": "Create keyword campaign",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Start a keyword campaign from keywords already researched (research_keywords, list_saved_keywords): one new article to write for each keyword, ready at once, for one market (marketId; omitted: the..."
+    },
+    {
+      "name": "queue_campaign_targets",
+      "title": "Hand campaign targets to autopilot",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Give a ready campaign's backlog targets to autopilot, which drafts them this week at its pace and shows each article before it goes live (per its levels); a retitle target (ctr) becomes a title and..."
+    },
+    {
+      "name": "update_campaign_target",
+      "title": "Update campaign target",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Set a campaign target's priority, or move it between the backlog, paused and dismissed."
+    },
+    {
+      "name": "set_campaign_state",
+      "title": "End or reopen a campaign",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "End a campaign (ready, or failed) or reopen an ended one."
+    },
+    {
+      "name": "delete_campaign",
+      "title": "Delete a campaign",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Delete a campaign that never did any work, with its targets, for good: nothing handed to autopilot or written, nothing published or measured, no credits charged (such as a failed run that charged n..."
+    },
+    {
+      "name": "publish_campaign_target",
+      "title": "Publish campaign target",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Approve a target's article and publish it to the project's website, or publish a title target's new title and description."
+    },
+    {
+      "name": "decide_campaign_target",
+      "title": "Decide campaign target",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Make the day-28 call on a target's round once it is measured (stage due): keep it, run another round, or roll it back."
+    },
+    {
+      "name": "get_autopilot",
+      "title": "Get autopilot",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Rivelant Autopilot's settings for the project (on or off, pace, monthly spend cap and what it spent, at the cap the day it resumes (resumesOn) and the work queued, what may go live without the owne..."
+    },
+    {
+      "name": "set_autopilot",
+      "title": "Set autopilot",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Change Rivelant Autopilot's settings; only the fields sent change."
+    },
+    {
+      "name": "decide_autopilot_item",
+      "title": "Decide autopilot item",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "The owner's call on something autopilot waits on (get_workbench lists them as kind autopilot): approve, reject, ask_first, defer, promote, move_up, or acknowledge a rollback."
+    },
+    {
+      "name": "defer_inbox_item",
+      "title": "Defer inbox item",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Put a row of get_workbench's inbox off until the project's next Monday email, at its hour in its zone (the app's 下周再说): until then it is out of the inbox, its count, nextStep and the Monday email's..."
+    },
+    {
+      "name": "get_topic_map",
+      "title": "Get topic map",
+      "group": "topic-authority-map",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "The project's topic map: its clusters (confirmed or draft), each with its market (marketId, its draw's: a site's versions of one language share one map) and its main keywords, their variants, the p..."
+    },
+    {
+      "name": "draw_topic_map",
+      "title": "Draw topic map",
+      "group": "topic-authority-map",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "AI draws the topic map's draft clusters again from the saved keywords, the keywords the campaigns work on, Search Console's queries and the site's pages; confirmed clusters stay as they are, a draf..."
+    },
+    {
+      "name": "confirm_topic_map",
+      "title": "Confirm topic map",
+      "group": "topic-authority-map",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Confirms a market's draft clusters (get_workbench lists them as kind topic_map, a row a market, with its marketId): each keeps its pages and pillar as drawn and takes its baseline, and its open gap..."
+    },
+    {
+      "name": "update_topic_map",
+      "title": "Update topic map",
+      "group": "topic-authority-map",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Changes the topic map as the owner does in the app, one action a call, and returns the map as get_topic_map does."
+    },
+    {
+      "name": "claim_campaign_target",
+      "title": "Claim campaign target",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Start writing a campaign target yourself: claims it (taking it over from autopilot if autopilot had it), finds or creates its article and opens a round written by the owner."
+    },
+    {
+      "name": "get_campaign_target_draft",
+      "title": "Get campaign target draft",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "A target article's current draft: title, excerpt and markdown body, its version and revision ID (save_campaign_target_draft and publish_campaign_target need them), the draft's unanswered [[ask:]] q..."
+    },
+    {
+      "name": "save_campaign_target_draft",
+      "title": "Save campaign target draft",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Save a new version of a target's article: the whole title, excerpt and markdown body."
+    },
+    {
+      "name": "submit_campaign_target_for_review",
+      "title": "Submit campaign target for review",
+      "group": "autopilot-and-campaigns",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Submit the target's article for review: rule checks and Rivelant's AI review (facts, writing rules, SEO, the brief, competing pages), which this call waits for (up to about 50 s) and returns; if it..."
+    },
+    {
+      "name": "suggest_campaign_target_titles",
+      "title": "Suggest campaign target titles",
+      "group": "autopilot-and-campaigns",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "For a title target (a page shown often but rarely clicked): its clicks, impressions and click-through rate against what its position should get, the current title, and 3 new titles with a description."
+    }
+  ]
+}
