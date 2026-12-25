@@ -1,0 +1,14 @@
+{
+  "name": "@rivelant/plugins",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Rivelant official multi-harness plugins, guided SEO & AEO workflow skills, and deterministic CI gates.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node scripts/ci-gates.mjs",
+    "test": "node --test tests/ci-gates.test.mjs"
+  }
+}

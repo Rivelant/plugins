@@ -67,7 +67,7 @@ mcp-publisher publish
 - **Prefilled description**:
   > Ground your AI assistant in live SEO and AI search visibility (AEO) data: keyword and competitor research, backlinks, site audits, Search Console and GA4, AEO Demand Maps, Topic Maps, and Autopilot campaigns. Starts with a one-time 600-credit signup trial and unified integer Credits.
 - **Reviewer notes**:
-  - Ships 16 guided SEO/AEO workflow skills and connects to the hosted Streamable HTTP MCP server at `https://app.rivelant.com/mcp` (103 official tools).
+  - Ships 16 guided SEO/AEO workflow skills and connects to the hosted Streamable HTTP MCP server at `https://app.rivelant.com/mcp` (full official Rivelant MCP tool surface; machine-readable catalog in `plugins/rivelant/mcp-tools.json`).
   - Authenticates via standard MCP OAuth; new accounts receive a one-time 600-credit signup trial (provide reviewer test account credentials securely in the submission form).
 
 ---
