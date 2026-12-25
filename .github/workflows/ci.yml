@@ -1,0 +1,29 @@
+name: Deterministic CI Gates
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-gates:
+    name: Plugin Static Gates & Red-Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run deterministic static CI gates
+        run: npm run check
+
+      - name: Run unit & synthetic red-test suite
+        run: npm test

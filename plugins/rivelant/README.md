@@ -4,7 +4,7 @@ SEO and AI search visibility (AEO) made simple.
 
 Rivelant connects your AI assistant to live SEO and AI search visibility (AEO / GEO) data, Search Console and Google Analytics (GA4), technical site audits, 4-layer AEO Demand Maps, Topic Authority Maps, and Autopilot campaigns — grounded in your saved project context.
 
-This plugin ships **16 guided workflow skills** and connects directly to the hosted Rivelant Streamable HTTP MCP server (`https://app.rivelant.com/mcp`) exposing **103 official MCP tools** (94 always-on + 9 Local SEO tools enabled when Local SEO is active).
+This plugin ships **16 guided workflow skills** and connects directly to the hosted Rivelant Streamable HTTP MCP server (`https://app.rivelant.com/mcp`), exposing the full official Rivelant MCP tool surface (including optional Local SEO capabilities when Local SEO is active).
 
 ## Install
 

@@ -2,7 +2,7 @@
 
 **SEO and AI search visibility (AEO) made simple.**
 
-Official MIT-licensed plugin marketplace, **16 guided SEO & AEO workflow skills**, and hosted Streamable HTTP MCP server definition (`https://app.rivelant.com/mcp`) for **Rivelant** — aligned automatically with all **103 official Rivelant MCP tools** (94 always-on + 9 Local SEO tools when Local SEO is enabled).
+Official MIT-licensed plugin marketplace, **16 guided SEO & AEO workflow skills**, and hosted Streamable HTTP MCP server definition (`https://app.rivelant.com/mcp`) for **Rivelant** — synced dynamically with the official Rivelant MCP tool surface (including optional Local SEO capabilities when Local SEO is enabled).
 
 ## Quick install
 
@@ -93,24 +93,24 @@ On first tool call, follow the browser OAuth prompt to sign in to your Rivelant 
 | [`seo-report`](./skills/seo-report/SKILL.md)                       | Setup & Reporting     | Write, save, update, delete, template, and share self-contained HTML reports backed by Search Console, Google Analytics (GA4), and Rivelant research.                                                                               |
 | [`topic-map`](./skills/topic-map/SKILL.md)                         | Autopilot & Execution | Inspect, redraw, edit, lock, and confirm your project's Topic Authority Map clusters and pillar pages so Autopilot and content campaigns target the right gaps.                                                                     |
 
-## Official MCP surface (103 tools)
+## Official MCP surface
 
 Full machine-readable catalog: [`plugins/rivelant/mcp-tools.json`](./plugins/rivelant/mcp-tools.json) · Official MCP Registry manifest: [`server.json`](./server.json)
 
-| MCP Tool Domain                                  | Tools |
-| ------------------------------------------------ | ----- |
-| Account & Projects                               | 7     |
-| Keywords & SERPs                                 | 7     |
-| Competitors, Domains & Backlinks                 | 6     |
-| AI Visibility Tracking & Prompt Research         | 14    |
-| AEO Demand Map, Question Radar & Prompt Explorer | 8     |
-| Rank Tracking                                    | 7     |
-| Local SEO & Google Maps                          | 9     |
-| Search Console & Google Analytics (GA4)          | 6     |
-| Technical Site Audits                            | 6     |
-| Reports, Sharing & Templates                     | 8     |
-| Autopilot, Campaigns, Drafts & Inbox             | 21    |
-| Topic Authority Map                              | 4     |
+Covered MCP domains:
+
+- **Account & Projects** — workspace identity, project setup, and shared project memory
+- **Keywords & SERPs** — keyword discovery, volume/difficulty metrics, live SERPs, and saved keyword tags
+- **Competitors, Domains & Backlinks** — organic footprints, competitor comparisons, and backlink profiles
+- **AI Visibility Tracking & Prompt Research** — ChatGPT, Perplexity, Gemini, and Google AI visibility tracking and citations
+- **AEO Demand Map, Question Radar & Prompt Explorer** — 4-layer AEO Demand Maps, unknown-question discovery, and live model spot checks
+- **Rank Tracking** — desktop/mobile rank tracking schedules, history, and alerts
+- **Local SEO & Google Maps** *(when Local SEO is enabled)* — store management, local rank grids, and Google Business Profile audits
+- **Search Console & Google Analytics (GA4)** — first-party organic performance, indexing, and measurement health
+- **Technical Site Audits** — crawls, page/issue inspection, and audit history
+- **Reports, Sharing & Templates** — self-contained HTML reports, templates, and public sharing
+- **Autopilot, Campaigns, Drafts & Inbox** — Autopilot configuration, campaign execution, AI review, publishing, and Needs-you inbox decisions
+- **Topic Authority Map** — topic clusters, hub/spoke mapping, and confirmation workflows
 
 ## Directory submission status
 
