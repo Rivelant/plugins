@@ -18,6 +18,7 @@ Be friendly, practical, and structured. Ask questions in small batches. Explain 
 Two project-context MCP tools do all the writing. Both are free — they spend no credits.
 
 - `get_project_context(projectId)`: everything already known about the project, plus a `missingSections` list.
+- `update_project_brand(projectId, ...)`: update the project's brand name, `brandAliases` (alternate spellings matched in AI search answers), root domain, or default market (`locationCode`/`languageCode`), and queue a background rescore of past AI answers when brand identity changes. Free.
 - `update_project_context(projectId, updates)`: a list of patch ops. The ones this skill uses:
   - `{ section: "business_overview" | "current_goal" | "positioning" | "writing_preferences", content }`
   - `{ addCompetitors: [{ domain, name?, notes? }] }`
@@ -44,9 +45,9 @@ Do not run research tools just to test connectivity; `whoami` and `list_projects
 
 ### 2. Read what is already there
 
-Call `get_project_context` and `get_workbench`. Show the user a short summary of what Rivelant already knows and what is missing: `get_workbench`'s `setup` lists what the project still lacks (the site, connections, context sections, markets, local stores, Autopilot, AI and rank tracking), most impact first. Confirm or correct existing entries rather than re-asking questions that are already answered — this skill is often re-run after another skill filled in part of the context.
+Call `get_project_context` and `get_workbench`. Show the user a short summary of what Rivelant already knows and what is missing: `get_workbench`'s `setup` lists what the project still lacks (the site, connections, context sections, markets, Autopilot, and AI visibility tracking), most impact first. Confirm or correct existing entries rather than re-asking questions that are already answered — this skill is often re-run after another skill filled in part of the context.
 
-The interview below fills the `project_context` item; leave the other items for step 9. If the first item is `domain`, settle the site first: nothing else can be set up without it. When the user wants Rivelant to bootstrap missing basics, competitors, and seed topics from their live website, warn them that `research_project_website` spends credits (no preview), get their yes, review the returned competitors with them, and save confirmed values with `save_project_website_setup` (free; existing values are never overwritten). If a site already has basics saved and only needs Prompt Research keywords seeded, ask before calling `complete_ai_research_setup`.
+The interview below fills the `project_context` item; leave the other items for step 9. If the first item is `domain`, settle the site first: nothing else can be set up without it. When the user wants Rivelant to bootstrap missing basics, competitors, and seed topics from their live website, note that first-time `research_project_website` setup is free (0 credits) while subsequent re-runs charge 25 fixed unified credits upfront (auto-refunded on failure), get their yes, review the returned competitors with them, and save confirmed values with `save_project_website_setup` (free; existing values are never overwritten). If a site already has basics saved and only needs Prompt Research keywords seeded, ask before calling `complete_ai_research_setup`.
 
 ### 3. Collect website scope
 
@@ -98,9 +99,9 @@ Write to `positioning`: audience, the problem, the differentiator, and any claim
 
 ### 6. Save competitors
 
-Turn the competitors and substitutes from step 5 into `addCompetitors` entries: one row per domain, with a short `notes` line on why they matter ("direct competitor, owns the comparison pages"). If the user is unsure who competes in search, `find_serp_competitors` on a handful of seed keywords will name them — confirm the list with the user before saving, and log the spend.
+Turn the competitors and substitutes from step 5 into `addCompetitors` entries: one row per domain, with a short `notes` line on why they matter ("direct competitor, owns the comparison pages").
 
-Competitors saved here are reused by `competitive-landscape`, `competitor-analysis`, and `link-prospecting`.
+Competitors saved here are reused by `ai-visibility-audit` and `aeo-demand-map`.
 
 ### 7. Inventory key assets
 
@@ -110,8 +111,8 @@ Ask for or discover:
 - Current blog/resources/content library
 - Product/category/feature pages
 - Existing keyword lists
-- Current rank trackers
-- Backlink or PR assets
+- Existing AI visibility prompts or tracking
+- Owned research, PR, or citation assets
 - Linkable assets such as studies, templates, tools, datasets, calculators, or original opinions
 
 Save the pages that actually matter with `addKeyPages` — money pages, topic hubs, and the linkable assets. This is a curated shortlist, not a site inventory: 10 to 30 URLs is normal. Give each one a `role` and, where known, the `topic` it targets.
@@ -120,7 +121,7 @@ Save the pages that actually matter with `addKeyPages` — money pages, topic hu
 
 GSC is the richest first-party signal: existing impressions, near-ranking terms, cannibalization, and pages that already have search demand.
 
-**Preferred (hosted): connect it natively.** On the project's Integrations page (the `gsc` setup item's `url`), connect Google Search Console and pull live data with `get_search_console_performance`. Once connected, the agent reads it directly in `keyword-research` and `keyword-clustering` — no manual files to maintain.
+**Preferred (hosted): connect it natively.** On the project's Integrations page (the `gsc` setup item's `url`), connect Google Search Console and pull live data with `get_search_console_performance`. Once connected, the agent reads it directly in `aeo-demand-map`, `ai-prompt-research`, and `seo-audit` — no manual files to maintain.
 
 **Fallback (self-hosted, or if the user prefers files):** ask the user to export CSVs from Search Console into a local working folder (see step 10).
 
@@ -144,9 +145,8 @@ gsc/pages-last-16-months.csv
 
 Read `get_workbench` again and offer the items still in `setup`, in its order, the `required` ones first: the rest are optional, so say so and do not press them:
 
-- An item with a `url` (Search Console, CMS, Google Analytics, pending markets, a local store's map searches) is finished by the owner in the app: give them the link and never attempt a Google or CMS sign-in yourself.
-- An item with `tools` is finished by calling them with the user, with the `args` it gives (a weekly schedule for a new rank tracker, or the `trackerId` of an empty one to fill). When it is marked `credits: true`, say what it will spend in unified integer credits (the estimate tool it names, or for Autopilot what `set_autopilot`'s preview says) and wait for the user's yes before calling.
-- For **rank tracking setup**, inspect existing trackers first with `get_rank_tracker`. Create one with `create_rank_tracker` (use `search_serp_locations` first when city/regional tracking needs a verbatim `locationName`). Before adding keywords to a scheduled tracker or running a live check, quote the credit cost with `estimate_rank_tracker_cost` (queued: 1 credit per 2 keywords; live: 2 credits per keyword; active Starter, Growth, and Agency plans have no fixed keyword-unit cap), then only after explicit approval call `add_rank_tracking_keywords` (`maxEstimatedScheduledCheckCredits`), `pin_rank_tracking_keywords`, `remove_rank_tracking_keywords`, or `run_rank_tracker` (`maxCostCredits`). A rank tracker checked only when run (`off`) cannot be rescheduled from here: read it and tell the user, without offering a paid run as setup.
+- An item with a `url` (Search Console, CMS, Google Analytics, pending markets) is finished by the owner in the app: give them the link and never attempt a Google or CMS sign-in yourself.
+- An item with `tools` is finished by calling them with the user, with the `args` it gives. When it is marked `credits: true`, say what it will spend in unified integer credits (the estimate tool it names, or for Autopilot what `set_autopilot`'s preview says) and wait for the user's yes before calling.
 
 Skip what the user does not want now; it stays in `setup` for next time.
 
@@ -169,16 +169,10 @@ Do not create folders unless the user asks, and do not duplicate goals, position
 
 After intake, recommend one next Rivelant workflow:
 
-- `seo-audit`: when the site already exists and the user wants to know what to fix or do first, especially if they are new to SEO
+- `seo-audit`: when the site already exists and the user wants to know what to fix or do first
 - `aeo-demand-map`: when they want to map buyer personas, scenarios, and AI search intents or discover unknown AI questions
-- `topic-map`: when they want to build and confirm their Topic Authority Map clusters and pillar pages
+- `ai-visibility-audit`: when they want to see why AI recommends competitors and what to change
 - `autopilot-campaign`: when they are ready to configure Autopilot or launch quick-win / keyword campaigns
-- `keyword-research`: when the user needs ideas from seed topics
-- `keyword-clustering`: when they have keywords or GSC data to map to pages
-- `competitive-landscape`: when the market is unclear
-- `competitor-analysis`: when they know a competitor to study
-- `link-prospecting`: when they have a linkable asset or target page
-- `local-seo`: when they run physical stores or service areas on Google Maps (when Local SEO is active on the server)
 
 ## Output format
 

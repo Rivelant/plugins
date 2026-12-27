@@ -112,7 +112,13 @@ export const COPY_REDLINE_RULES = [
     ruleId: 'COPY_REDLINE_FREE_CREDITS',
     regex: /\b(?:600\s+free\s+credits|free\s+600\s+credits)\b/i,
     message:
-      'Prohibited phrase "600 free credits". Use "one-time 600-credit signup trial" instead.',
+      'Prohibited phrase "600 free credits". Describe Starter, Growth, and Agency plans with unified integer Credits instead.',
+  },
+  {
+    ruleId: 'COPY_REDLINE_SIGNUP_TRIAL',
+    regex: /\b(?:one[\s-]time\s+)?600[\s-]credit(?:\s+signup)?\s+trial\b|\bsignup\s+trial\b/i,
+    message:
+      'Retired signup trial copy ("600-credit signup trial" / "signup trial") is prohibited. Describe Starter, Growth, and Agency plans with unified integer Credits instead.',
   },
   {
     ruleId: 'COPY_REDLINE_START_FREE',
@@ -170,6 +176,67 @@ export const SECRET_RULES = [
 ];
 
 const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
+
+// ---------------------------------------------------------------------------
+// Gate 3E: Deleted Legacy SEO & Local MCP Tools / Retired Skills
+// ---------------------------------------------------------------------------
+
+export const DELETED_LEGACY_MCP_TOOLS = Object.freeze([
+  // 13 removed legacy SEO Research / Keywords / Domain / Backlinks tools
+  'list_saved_keywords',
+  'remove_saved_keywords',
+  'research_keywords',
+  'save_keywords',
+  'get_domain_overview',
+  'get_domain_keyword_suggestions',
+  'get_backlinks_overview',
+  'get_backlinks_profile',
+  'get_serp_results',
+  'search_serp_locations',
+  'get_ranked_keywords',
+  'find_serp_competitors',
+  'get_keyword_metrics',
+  // 7 removed legacy Rank Tracking tools
+  'create_rank_tracker',
+  'get_rank_tracker',
+  'add_rank_tracking_keywords',
+  'remove_rank_tracking_keywords',
+  'pin_rank_tracking_keywords',
+  'estimate_rank_tracker_cost',
+  'run_rank_tracker',
+  // 4 removed legacy Topic Authority Map tools
+  'get_topic_map',
+  'draw_topic_map',
+  'confirm_topic_map',
+  'update_topic_map',
+  // 9 removed Local SEO tools
+  'search_local_businesses',
+  'get_local_serp_results',
+  'get_google_business_questions',
+  'get_business_profile',
+  'get_business_reviews',
+  'get_business_updates',
+  'list_business_categories',
+  'get_local_rank_grid',
+  'add_local_store',
+]);
+
+export const RETIRED_LEGACY_SKILLS = Object.freeze([
+  'competitive-landscape',
+  'competitor-analysis',
+  'keyword-clustering',
+  'keyword-research',
+  'link-prospecting',
+  'local-seo',
+  'topic-map',
+]);
+
+const DELETED_LEGACY_MCP_TOOL_SET = new Set(DELETED_LEGACY_MCP_TOOLS);
+const RETIRED_LEGACY_SKILL_SET = new Set(RETIRED_LEGACY_SKILLS);
+const DELETED_LEGACY_MCP_TOOL_RE = new RegExp(
+  `(?<![A-Za-z0-9_])(?:${DELETED_LEGACY_MCP_TOOLS.join('|')})(?![A-Za-z0-9_])`,
+  'g',
+);
 
 // ---------------------------------------------------------------------------
 // File Walking & Helpers
@@ -824,6 +891,83 @@ function validateZeroSecrets(file, text, violations) {
   }
 }
 
+function validateNoLegacyMcpTools(file, text, violations) {
+  const isSkillDoc = path.basename(file.relPath) === 'SKILL.md';
+  const isCatalog = isMcpToolsCatalog(file.relPath);
+  if (!isSkillDoc && !isCatalog) {
+    return;
+  }
+
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    DELETED_LEGACY_MCP_TOOL_RE.lastIndex = 0;
+    let m;
+    while ((m = DELETED_LEGACY_MCP_TOOL_RE.exec(line)) !== null) {
+      violations.push({
+        gate: 'manifest-skill-secret-integrity',
+        ruleId: 'LEGACY_MCP_TOOL_REFERENCE',
+        file: file.relPath,
+        line: i + 1,
+        match: m[0],
+        message: `Deleted legacy SEO/Local MCP tool "${m[0]}" must not appear in ${isCatalog ? 'mcp-tools.json' : 'SKILL.md'}.`,
+      });
+    }
+  }
+
+  if (isCatalog) {
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed?.tools)) {
+        for (const tool of parsed.tools) {
+          if (typeof tool?.name === 'string' && DELETED_LEGACY_MCP_TOOL_SET.has(tool.name)) {
+            const alreadyRecorded = violations.some(
+              (v) =>
+                v.ruleId === 'LEGACY_MCP_TOOL_REFERENCE' &&
+                v.file === file.relPath &&
+                v.match === tool.name,
+            );
+            if (!alreadyRecorded) {
+              violations.push({
+                gate: 'manifest-skill-secret-integrity',
+                ruleId: 'LEGACY_MCP_TOOL_REFERENCE',
+                file: file.relPath,
+                line: findLineNumber(text, tool.name),
+                match: tool.name,
+                message: `Deleted legacy SEO/Local MCP tool "${tool.name}" must not appear in mcp-tools.json.`,
+              });
+            }
+          }
+        }
+      }
+    } catch {
+      // JSON parse failures are reported deterministically by Gate 3A.
+    }
+  }
+}
+
+function validateNoRetiredSkills(rootDir, violations) {
+  for (const relBase of ['skills', 'plugins/rivelant/skills']) {
+    const absBase = path.join(rootDir, relBase);
+    if (!fs.existsSync(absBase)) {
+      continue;
+    }
+    const entries = fs.readdirSync(absBase, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isDirectory() && RETIRED_LEGACY_SKILL_SET.has(entry.name)) {
+        violations.push({
+          gate: 'manifest-skill-secret-integrity',
+          ruleId: 'RETIRED_SKILL_PRESENT',
+          file: `${relBase}/${entry.name}`,
+          line: 1,
+          match: entry.name,
+          message: `Retired legacy SEO/Local skill "${entry.name}" must not exist under ${relBase}/.`,
+        });
+      }
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Gate 3 Implementation
 // ---------------------------------------------------------------------------
@@ -881,11 +1025,17 @@ export function runManifestSkillSecretGate(rootDir) {
       validateSkillFrontmatter(file, text, violations);
     }
 
+    // 3E: Deleted legacy SEO/Local MCP tool reference ban in SKILL.md and mcp-tools.json
+    validateNoLegacyMcpTools(file, text, violations);
+
     // 3C: Internal relative markdown link validation
     if (file.ext === '.md') {
       validateMarkdownLinks(rootDir, file, text, violations);
     }
   }
+
+  // 3E: Retired legacy SEO/Local skills must not be present
+  validateNoRetiredSkills(rootDir, violations);
 
   // Version consistency across all plugin/marketplace/server/gemini manifests
   if (versionEntries.length > 1) {

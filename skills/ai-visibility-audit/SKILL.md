@@ -23,13 +23,21 @@ The project-context tools are free and shared with the app and other agents.
 
 ## Rivelant MCP tools
 
+- `get_ai_overview`: unified AEO command-center snapshot — 30/40/30 AEO Health Score, visibility/citation/sentiment summary, 4-bucket citation source ownership breakdown, top third-party sources, competitor gaps, and prioritized `answer` / `cite` / `source` opportunities. Free.
+- `approve_aeo_opportunities`: queue selected `answer` (new page), `cite` (upgrade owned page), or `source` (third-party placement) opportunities directly into the project's AEO campaign. Free.
+- `get_aeo_diagnostics`: run a live `robots.txt` check for AI search crawlers (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `Claude-User`) and compute the 5-layer AEO Evaluation Funnel (`fetchable` -> `retrievable` -> `candidate` -> `chosen` -> `extractable`) with `mainBottleneck`. Free.
+- `list_distribution_plans`, `create_distribution_plan`, `transition_distribution_slot`: manage off-site and owned AEO distribution plans, reject slots with automatic backup promotion, or publish live URLs with automatic 28-day AI verification bridging and `urlCited` tracking. Free.
+- `list_distribution_source_opportunities` and `promote_distribution_source_target`: inspect concrete AI-cited third-party URLs and promote priority targets into 28-day AI verification. Free.
+- `get_aeo_brain_report`, `toggle_patrol_template`, `run_patrol_template`: inspect the 0–100 5-pillar AEO Patrol & Brain blind-spot report, enable/pause safe review-first scheduled patrols (4-source rival radar, zero-token sitemap watch, citation drop alert, question radar, 3P source watch, weekly retro), and execute patrols immediately. Free.
+- `list_rival_candidates`, `run_rival_discovery`, `resolve_rival_candidate`: run 4-source autonomous competitor discovery across AI answers, cited domains, 3P roundups, and optional LLM mentions/SERP overlap, then triage candidates into tracked rivals (with automatic historical rescoring), Distribution outreach targets, or permanent dismissals.
+- `upsert_brand_guardrail` and `rollback_brand_guardrail`: create, update, or non-destructively roll back versioned brand writing guardrails injected into AEO article drafting and distribution packs. Free.
+- `get_aeo_moat_state`, `upsert_brand_fact`, `delete_brand_fact`, `set_doc_auto_schema`, `resolve_fact_conflict`: read and maintain the project's authoritative brand facts (single source of truth), verbatim JSON-LD auto-injection flags and schema audits, and external brand fact conflicts (promoting tracked conflicts to 28-day outreach verification). Free.
 - `get_ai_visibility_results`, `get_ai_visibility_sources`, `get_ai_visibility_answer`: the evidence. Read one run-wide results call, one run-wide sources call with the same `runId`, then answers you need to verify.
 - `get_ai_visibility_trend`: whether visibility is moving, when the tracker has comparable history. Never compute a trend yourself from separate result calls.
 - `export_ai_visibility_data`: creates an expiring CSV or JSON download link of retained observations in scope (uses no collection credits; useful when the user wants full untruncated answers or a spreadsheet export).
-- `research_ai_visibility_prompts` and `generate_ai_visibility_prompts`: prompt ideas around a topic (`research_ai_visibility_prompts` is US English only, 75 credits per uncached keyword; `generate_ai_visibility_prompts` works in any market language from shared project context).
-- `explore_prompt`: asks ChatGPT (or compares selected AI models) one prompt through its API and returns the answer, citations and `fanOutQueries`, the web searches the model ran before answering. Charges fixed unified integer credits per uncached model (ChatGPT 30, Gemini 35, Perplexity 15, Claude 60); cached answers are free for seven days. Requires Starter, Growth, or Agency in hosted mode.
+- `research_ai_visibility_prompts` and `generate_ai_visibility_prompts`: prompt ideas around a topic (`research_ai_visibility_prompts` is US English only, 100 credits per uncached keyword; `generate_ai_visibility_prompts` works in any market language from shared project context).
+- `explore_prompt`: asks ChatGPT (or compares selected AI models) one prompt through its API and returns the answer, citations and `fanOutQueries`, the web searches the model ran before answering. Charges fixed unified integer credits per uncached model (ChatGPT 60, Gemini 65, Perplexity 20, Claude 80); cached answers are free for six hours. Requires Starter, Growth, or Agency in hosted mode.
 - `estimate_ai_visibility_cost`, `save_ai_visibility_tracker`, `set_ai_visibility_schedule`, `run_ai_visibility_check`, `get_ai_visibility_run`: only for the first-run path below. Always present estimates in unified integer credits (`costCredits` / `runNowCostCredits`).
-- `get_ranked_keywords`, `get_serp_results`, `get_backlinks_overview`: optional context when an owned page's search performance or authority could change a recommendation.
 - Web reading (fetch, scrape or search): `robots.txt`, the owned pages that should be cited, and the pages AI answers cite instead.
 
 ## Workflow
@@ -66,19 +74,19 @@ Read the five or six that decide the recommendations. For a list article: is the
 
 Read two or three of the gap answers with `get_ai_visibility_answer` (each results row's `id` is the `observationId` that `get_ai_visibility_answer` takes.) to confirm what the engine says and which citations sit next to the competitor's name.
 
-Tracked answers show what gets cited but not why. For the one or two gap prompts that lead the recommendations, call `explore_prompt` with the exact prompt text, the default ChatGPT model and `highlightBrand` set to the brand. Its `fanOutQueries` are the searches ChatGPT ran to find sources. Tell the user the fixed credit cost (30 credits for ChatGPT if uncached; free if cached within 7 days) before the first call. If it returns an error, such as on the 600-credit signup trial, continue without it and say so.
+Tracked answers show what gets cited but not why. For the one or two gap prompts that lead the recommendations, call `explore_prompt` with the exact prompt text, the default ChatGPT model and `highlightBrand` set to the brand. Its `fanOutQueries` are the searches ChatGPT ran to find sources. Tell the user the fixed credit cost (60 credits for ChatGPT if uncached; free if cached within 7 days) before the first call. If it returns an error, such as when the account has no active paid plan, continue without it and say so.
 
 ### 4. Check the owned side
 
-- **Access**: read the site's `robots.txt` and check whether it blocks AI crawlers (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `Google-Extended`, `PerplexityBot`, `ClaudeBot`). Blocking `OAI-SearchBot` or the whole site is a real barrier for ChatGPT search; blocking `GPTBot` or `Google-Extended` affects model training, not live answers. Report what is blocked and what that rule controls; do not overstate it.
+- **Access and evaluation funnel**: call `get_aeo_diagnostics` first to check live `robots.txt` rules for AI search crawlers (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `Claude-User`) and identify the primary bottleneck across the 5-layer Evaluation Funnel. Blocking `OAI-SearchBot` or the whole site is a real barrier for ChatGPT search; blocking `GPTBot` or `Google-Extended` affects model training, not live answers. Report what is blocked and what that rule controls; do not overstate it.
 - **The page that should be cited**: for each leading gap, find the owned page that best answers that prompt. Read it next to the most-cited competing page. Does it answer the question directly near the top, with specific facts, prices, comparisons or examples the cited page has? Is it reachable without logging in or running JavaScript-only content? If no owned page answers the question, that is the finding.
-- **Search behind the answer**: when `explore_prompt` returned fan-out queries, run `get_serp_results` for the one or two that match the gap best. A cited page that ranks for those searches while the owned page does not explains the citation, and points the recommendation at that page and query.
+- **Search behind the answer**: when `explore_prompt` returned fan-out queries, check how the owned page compares against the cited pages for those queries using web search or Search Console. A cited page that answers those searches directly while the owned page does not explains the citation, and points the recommendation at that page and query.
 
 ### 5. Shortlist, then choose
 
 Write five to eight candidate actions drawn from at least two kinds:
 
-- get onto a recurring third-party source the answers cite (hand off outreach to `link-prospecting`)
+- get onto a recurring third-party source the answers cite (promote via `promote_distribution_source_target` and `create_distribution_plan`)
 - improve an owned page so it answers a gap prompt as well as the cited page does
 - create a missing owned page, such as a comparison, alternatives or use-case page
 - remove an access barrier that prevents AI search from reading the site

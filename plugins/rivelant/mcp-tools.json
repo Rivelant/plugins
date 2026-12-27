@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "pluginVersion": "1.1.0",
+  "pluginVersion": "1.2.0",
   "mcpUrl": "https://app.rivelant.com/mcp",
-  "totalTools": 103,
-  "defaultRegisteredTools": 94,
-  "featureGatedTools": 9,
+  "totalTools": 100,
+  "defaultRegisteredTools": 100,
+  "featureGatedTools": 0,
   "groups": [
     {
       "id": "account-and-projects",
@@ -12,14 +12,9 @@
       "toolCount": 7
     },
     {
-      "id": "keywords-and-serps",
-      "label": "Keywords & SERPs",
-      "toolCount": 7
-    },
-    {
-      "id": "competitors-and-backlinks",
-      "label": "Competitors, Domains & Backlinks",
-      "toolCount": 6
+      "id": "other",
+      "label": "Other",
+      "toolCount": 28
     },
     {
       "id": "ai-visibility-tracking",
@@ -29,17 +24,7 @@
     {
       "id": "aeo-demand-and-questions",
       "label": "AEO Demand Map, Question Radar & Prompt Explorer",
-      "toolCount": 8
-    },
-    {
-      "id": "rank-tracking",
-      "label": "Rank Tracking",
-      "toolCount": 7
-    },
-    {
-      "id": "local-seo",
-      "label": "Local SEO & Google Maps",
-      "toolCount": 9
+      "toolCount": 10
     },
     {
       "id": "google-search-and-analytics",
@@ -60,11 +45,6 @@
       "id": "autopilot-and-campaigns",
       "label": "Autopilot, Campaigns, Drafts & Inbox",
       "toolCount": 21
-    },
-    {
-      "id": "topic-authority-map",
-      "label": "Topic Authority Map",
-      "toolCount": 4
     }
   ],
   "tools": [
@@ -91,6 +71,14 @@
       "readOnly": false,
       "featureGate": null,
       "summary": "Create a new project in the user's organization."
+    },
+    {
+      "name": "update_project_brand",
+      "title": "Update project brand identity",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Update a project's brand name, brandAliases (alternate brand spellings matched in AI visibility answers), root domain, or default market (locationCode/languageCode)."
     },
     {
       "name": "research_project_website",
@@ -125,86 +113,6 @@
       "summary": "Adds, edits, or deletes a project's shared memory so the app and other agents see it."
     },
     {
-      "name": "list_saved_keywords",
-      "title": "List saved keywords",
-      "group": "keywords-and-serps",
-      "readOnly": true,
-      "featureGate": null,
-      "summary": "Lists keywords saved to a project (with cached metrics like search volume, difficulty, CPC, and tags if available)."
-    },
-    {
-      "name": "remove_saved_keywords",
-      "title": "Remove saved keywords",
-      "group": "keywords-and-serps",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Permanently deletes keywords from a project's saved-keywords list by their row ID."
-    },
-    {
-      "name": "research_keywords",
-      "title": "Research keywords (bulk)",
-      "group": "keywords-and-serps",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Research keyword data (search volume, difficulty, CPC, related ideas) for 1-5 seed keywords in one call."
-    },
-    {
-      "name": "save_keywords",
-      "title": "Save keywords",
-      "group": "keywords-and-serps",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Save keywords to a project's saved-keywords list."
-    },
-    {
-      "name": "get_domain_overview",
-      "title": "Get domain overview",
-      "group": "competitors-and-backlinks",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Returns a high-level view of a domain's organic footprint: estimated organic traffic, organic keyword count, backlinks, and referring domains."
-    },
-    {
-      "name": "get_domain_keyword_suggestions",
-      "title": "Get domain keyword opportunities",
-      "group": "competitors-and-backlinks",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Returns the organic keywords a domain ranks for, including position and available metrics."
-    },
-    {
-      "name": "get_backlinks_overview",
-      "title": "Get backlinks overview",
-      "group": "competitors-and-backlinks",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Returns a backlinks profile summary (total backlinks, referring domains, top referring domains)."
-    },
-    {
-      "name": "get_backlinks_profile",
-      "title": "Get backlinks profile",
-      "group": "competitors-and-backlinks",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Returns one bounded page of detailed backlink rows for a domain or page: linking URLs, target URLs, anchors, dofollow/nofollow, authority/spam signals, and lost/broken status."
-    },
-    {
-      "name": "get_serp_results",
-      "title": "Get Google SERP results",
-      "group": "keywords-and-serps",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Fetch live Google organic search results for 1-10 keywords."
-    },
-    {
-      "name": "search_serp_locations",
-      "title": "Search SERP locations",
-      "group": "keywords-and-serps",
-      "readOnly": true,
-      "featureGate": null,
-      "summary": "Find the exact location name of a city, county, or region."
-    },
-    {
       "name": "get_ai_visibility_tracker",
       "title": "Get AI visibility tracker",
       "group": "ai-visibility-tracking",
@@ -218,7 +126,7 @@
       "group": "aeo-demand-and-questions",
       "readOnly": true,
       "featureGate": null,
-      "summary": "Read the project's 4-layer AEO Demand Map (Personas -> Scenarios -> Search Intents -> Optimization Units) with per-unit visibility, prompts, real demand evidence counts, and content/third-party work."
+      "summary": "Read the project's 4-layer AEO Demand Map (Personas -> Scenarios -> Search Intents -> Optimization Units) with engines, latest check timestamp, redraw/tracking status, demand metrics, evidence coun..."
     },
     {
       "name": "draw_demand_map",
@@ -234,7 +142,23 @@
       "group": "aeo-demand-and-questions",
       "readOnly": false,
       "featureGate": null,
-      "summary": "Create, edit, or archive a persona, usage scenario, or search intent node in the project's AEO Demand Map."
+      "summary": "Create, partially update, or archive a persona, usage scenario, or search intent node in the project's AEO Demand Map."
+    },
+    {
+      "name": "add_intent_prompt",
+      "title": "Add prompt to demand intent",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Add a buyer question to a demand-map intent's draft prompts."
+    },
+    {
+      "name": "bind_candidate_to_intent",
+      "title": "Bind question candidate to demand intent",
+      "group": "aeo-demand-and-questions",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Bind an unknown-question candidate (from list_ai_question_candidates) as demand evidence on a demand-map intent."
     },
     {
       "name": "activate_demand_units",
@@ -242,7 +166,223 @@
       "group": "aeo-demand-and-questions",
       "readOnly": false,
       "featureGate": null,
-      "summary": "Activate selected demand-map intents into weekly AI tracking (or pause an active unit)."
+      "summary": "Activate selected demand-map intents into weekly AI tracking (or pause active units), optionally specifying engines or custom promptsByIntent."
+    },
+    {
+      "name": "get_ai_overview",
+      "title": "Get AEO overview and opportunities",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read the project's unified AEO command-center snapshot: 30/40/30 AEO Health Score (coverage, brand rank, visibility trend), latest vs previous visibility/citation/sentiment summary across brands an..."
+    },
+    {
+      "name": "approve_aeo_opportunities",
+      "title": "Approve AEO opportunities into campaign",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Queue selected AEO answer (new page), cite (upgrade owned page), or source (third-party placement) opportunities directly into the project's AEO campaign."
+    },
+    {
+      "name": "list_content_assets",
+      "title": "List content assets",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "List the project's content documents (AEO briefs, drafts, approved revisions, and live pages) with stage, keyword, linked live URL, version, headRevisionId, and campaign/target references."
+    },
+    {
+      "name": "write_article_draft",
+      "title": "Write article draft",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Generate a full AI draft (or refresh an already-live page) for an accepted content document using the project's context, Experience Library cards, and SERP research, followed by an automatic AI pre..."
+    },
+    {
+      "name": "get_ai_review",
+      "title": "Get AI review for document",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Read the latest AI pre-review (verdict: pass|attention|blocked, summary, word count, category checks, and quoted improvement notes) for a content document's newest revision."
+    },
+    {
+      "name": "run_ai_review",
+      "title": "Run AI review on draft",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Run Rivelant's AI pre-review (facts, writing rules, SEO, brief coverage, and cannibalization checks plus quoted notes) on a document's latest revision or a specific revisionId."
+    },
+    {
+      "name": "list_experience_cards",
+      "title": "List experience library cards",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "List first-hand brand evidence cards (experiences, opinions, practices, customer stories, photos) from the project's Experience Library, newest first, with cluster tags, speaker, visibility, and re..."
+    },
+    {
+      "name": "add_experience_note",
+      "title": "Add experience library note",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Add first-hand brand evidence, a customer story, or an interview note to the project's Experience Library."
+    },
+    {
+      "name": "list_distribution_plans",
+      "title": "List AEO distribution plans",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "List persisted off-site and owned distribution plans for the project together with published slot entries and authoritative exact-URL AI citation flags (urlCited) from the latest AI check."
+    },
+    {
+      "name": "create_distribution_plan",
+      "title": "Create AEO distribution plan",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Create and persist a team-shared AEO distribution plan with article x channel slots targeting AI-cited editorial media, community Q&A threads, or owned CMS channels."
+    },
+    {
+      "name": "transition_distribution_slot",
+      "title": "Transition distribution channel slot",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Move a distribution plan's article x channel slot to submitting (start), rejected with automatic backup promotion (reject), or published with live URL backfill and automatic 28-day AI verification..."
+    },
+    {
+      "name": "list_distribution_source_opportunities",
+      "title": "List AI-cited third-party source opportunities",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "List concrete third-party URLs cited in the latest AI answers (editorial lists, reviews, community threads) enriched with real campaign source-target tracking and 28-day verification status (availa..."
+    },
+    {
+      "name": "promote_distribution_source_target",
+      "title": "Promote third-party source target",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Promote an AI-cited third-party URL (from list_distribution_source_opportunities) into a tracked source target on the project's AI campaign so publishing a placement there enters 28-day AI citation..."
+    },
+    {
+      "name": "get_aeo_brain_report",
+      "title": "Get AEO Patrol & Brain report",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Return the 0-100 AEO self-driving health score across 5 dimensions, workspace blind-spot findings, 6 safe patrol templates, versioned brand guardrails, and learned writing habits."
+    },
+    {
+      "name": "list_rival_candidates",
+      "title": "List emerging rival candidates",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "List emerging brand, media, and community candidates discovered across AI answers and cited sources awaiting triage."
+    },
+    {
+      "name": "run_rival_discovery",
+      "title": "Run 4-source AEO rival discovery",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Scan AI answers, cited domains, third-party roundups, and optional LLM mentions + SERP overlap to surface unlisted emerging competitors and high-citation media/community sites into the candidate in..."
+    },
+    {
+      "name": "resolve_rival_candidate",
+      "title": "Triage an emerging rival candidate",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Resolve a pending rival candidate: 'track' adds it to tracked competitors and rescores past AI answers, 'distribution_target' routes it to Distribution 3P targets, or 'dismiss' permanently hides it."
+    },
+    {
+      "name": "toggle_patrol_template",
+      "title": "Enable or pause an AEO patrol template",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Enable or pause one of the 6 safe review-first AEO scheduled patrol templates (weekly_rival_discovery, sitemap_zero_token_watch, citation_drop_alert, biweekly_question_radar, third_party_source_wat..."
+    },
+    {
+      "name": "run_patrol_template",
+      "title": "Run an AEO patrol check now",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Execute one of the 6 safe review-first AEO patrols immediately using zero-token pre-checks where applicable and record its summary."
+    },
+    {
+      "name": "upsert_brand_guardrail",
+      "title": "Create or update a versioned brand guardrail",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Save a versioned, rollbackable AEO brand writing guardrail injected into AI article drafting and distribution packs."
+    },
+    {
+      "name": "rollback_brand_guardrail",
+      "title": "Roll back a brand guardrail to an earlier version",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Non-destructively restore a versioned AEO brand guardrail to a prior snapshot version (creates a new incremented version preserving full history)."
+    },
+    {
+      "name": "get_aeo_moat_state",
+      "title": "Get AEO brand facts, schema audits & fact conflicts",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Read the project's authoritative brand facts (single source of truth injected into articles, Demand Maps, and outreach), verbatim JSON-LD schema audit status across published pages, and detected th..."
+    },
+    {
+      "name": "upsert_brand_fact",
+      "title": "Create or update an authoritative brand fact",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Save or update an authoritative brand fact (warranty, specs, certifications, or delivery) used as the single source of truth across AEO articles, Demand Maps, JSON-LD generation, and off-site outre..."
+    },
+    {
+      "name": "delete_brand_fact",
+      "title": "Delete a brand fact",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Remove an obsolete or incorrect brand fact from the project's authoritative brand fact sheet."
+    },
+    {
+      "name": "set_doc_auto_schema",
+      "title": "Toggle verbatim JSON-LD auto-injection on a document",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Enable or disable automatic verbatim JSON-LD structured-data injection on publish for a specific content document."
+    },
+    {
+      "name": "resolve_fact_conflict",
+      "title": "Update status of a third-party brand fact conflict",
+      "group": "other",
+      "readOnly": false,
+      "featureGate": null,
+      "summary": "Transition a detected external brand fact conflict to open, tracking (promotes the cited third-party page into 28-day AI verification outreach), or resolved."
+    },
+    {
+      "name": "get_aeo_diagnostics",
+      "title": "Get AEO diagnostics and evaluation funnel",
+      "group": "other",
+      "readOnly": true,
+      "featureGate": null,
+      "summary": "Run a live robots.txt check for AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) on the project's domain and compute the 5-layer AEO Evaluation Funnel..."
     },
     {
       "name": "list_ai_question_candidates",
@@ -288,7 +428,7 @@
       "name": "research_ai_visibility_prompts",
       "title": "Research AI prompts",
       "group": "ai-visibility-tracking",
-      "readOnly": true,
+      "readOnly": false,
       "featureGate": null,
       "summary": "Find questions about a keyword with ChatGPT's answers to them (US English data only)."
     },
@@ -381,158 +521,6 @@
       "summary": "Create a private project-authorized CSV or JSON download of retained AI visibility observations in the requested scope."
     },
     {
-      "name": "create_rank_tracker",
-      "title": "Create rank tracker",
-      "group": "rank-tracking",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Create a rank tracking configuration for a project."
-    },
-    {
-      "name": "get_rank_tracker",
-      "title": "Get rank tracker",
-      "group": "rank-tracking",
-      "readOnly": true,
-      "featureGate": null,
-      "summary": "Read-only access to rank tracker configs and their latest results."
-    },
-    {
-      "name": "add_rank_tracking_keywords",
-      "title": "Add rank tracking keywords",
-      "group": "rank-tracking",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Add keywords to an existing rank tracker."
-    },
-    {
-      "name": "remove_rank_tracking_keywords",
-      "title": "Remove rank tracking keywords",
-      "group": "rank-tracking",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Stop tracking keywords by their trackingKeywordId."
-    },
-    {
-      "name": "pin_rank_tracking_keywords",
-      "title": "Pin rank tracking keywords",
-      "group": "rank-tracking",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Pin or unpin tracked keywords by their trackingKeywordId."
-    },
-    {
-      "name": "estimate_rank_tracker_cost",
-      "title": "Estimate rank tracker cost",
-      "group": "rank-tracking",
-      "readOnly": true,
-      "featureGate": null,
-      "summary": "Estimate rank tracker cost without spending credits or starting a check."
-    },
-    {
-      "name": "run_rank_tracker",
-      "title": "Run rank tracker",
-      "group": "rank-tracking",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Start an explicit live rank check for every keyword and configured device."
-    },
-    {
-      "name": "get_ranked_keywords",
-      "title": "Get ranked keywords",
-      "group": "competitors-and-backlinks",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Returns market-specific keyword, URL, rank, search volume, CPC, intent, and traffic rows for a domain or page."
-    },
-    {
-      "name": "find_serp_competitors",
-      "title": "Find SERP competitors",
-      "group": "competitors-and-backlinks",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Compares domains competing in Google results for a supplied keyword set in a country-level market."
-    },
-    {
-      "name": "search_local_businesses",
-      "title": "Search local businesses",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Searches local business listings near a coordinate, with optional rating, review-count, and claimed-status filters."
-    },
-    {
-      "name": "get_local_serp_results",
-      "title": "Get local SERP results",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Fetches one Google Maps or Local Finder SERP near a coordinate."
-    },
-    {
-      "name": "get_google_business_questions",
-      "title": "Get Google business questions",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Fetches Google Business Profile questions and answers for one business (by businessName, cid, or placeId) near a coordinate."
-    },
-    {
-      "name": "get_business_profile",
-      "title": "Get business profile",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Reads one Google Business Profile: categories, rating and review count, rating breakdown, address, phone, website, claimed status, opening hours, and photo count."
-    },
-    {
-      "name": "get_business_reviews",
-      "title": "Get business reviews",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Collects Google reviews for a business, with rating, author, text, and whether the owner replied."
-    },
-    {
-      "name": "get_business_updates",
-      "title": "Get business updates",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Collects the posts (updates, offers, events) published on a Google Business Profile."
-    },
-    {
-      "name": "list_business_categories",
-      "title": "List business categories",
-      "group": "local-seo",
-      "readOnly": true,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Lists the Google Business categories the data provider recognizes, ranked by how many businesses use them."
-    },
-    {
-      "name": "get_local_rank_grid",
-      "title": "Get local rank grid",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Runs one Google Maps search per point of a square grid around a coordinate and reports where the target business ranks at each point — plus each point's result count and #1 business — revealing how..."
-    },
-    {
-      "name": "add_local_store",
-      "title": "Add a store",
-      "group": "local-seo",
-      "readOnly": false,
-      "featureGate": "LOCAL_ONLINE",
-      "summary": "Add the business's store on Google Maps to the project, as the app does: Rivelant looks it up on Google once by its name (charged as credits; again within a week is free), keeps its address and map..."
-    },
-    {
-      "name": "get_keyword_metrics",
-      "title": "Get keyword metrics",
-      "group": "keywords-and-serps",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Hydrate up to 700 known keywords with search volume, keyword difficulty (KD), search intent, CPC, competition, and monthly trends in a single call."
-    },
-    {
       "name": "get_search_console_performance",
       "title": "Get Google Search Console performance",
       "group": "google-search-and-analytics",
@@ -608,7 +596,7 @@
       "name": "get_audit_status",
       "title": "Get site audit status",
       "group": "site-audits",
-      "readOnly": false,
+      "readOnly": true,
       "featureGate": null,
       "summary": "Check the progress of a site audit (phase, pages crawled, Lighthouse progress)."
     },
@@ -626,7 +614,7 @@
       "group": "site-audits",
       "readOnly": true,
       "featureGate": null,
-      "summary": "List crawled pages from a site audit with per-page SEO data (status, title, description, word count, indexability, crawl depth, link counts)."
+      "summary": "List crawled pages from a site audit with per-page SEO data (status, title, description, word count, indexability, crawl depth, link counts), paginated via limit (default 50, max 200) and offset."
     },
     {
       "name": "save_report",
@@ -738,7 +726,7 @@
       "group": "autopilot-and-campaigns",
       "readOnly": false,
       "featureGate": null,
-      "summary": "Start a keyword campaign from keywords already researched (research_keywords, list_saved_keywords): one new article to write for each keyword, ready at once, for one market (marketId; omitted: the..."
+      "summary": "Start a keyword campaign from target keywords: one new article to write for each keyword, ready at once, for one market (marketId; omitted: the project's primary market)."
     },
     {
       "name": "queue_campaign_targets",
@@ -818,39 +806,7 @@
       "group": "autopilot-and-campaigns",
       "readOnly": false,
       "featureGate": null,
-      "summary": "Put a row of get_workbench's inbox off until the project's next Monday email, at its hour in its zone (the app's 下周再说): until then it is out of the inbox, its count, nextStep and the Monday email's..."
-    },
-    {
-      "name": "get_topic_map",
-      "title": "Get topic map",
-      "group": "topic-authority-map",
-      "readOnly": true,
-      "featureGate": null,
-      "summary": "The project's topic map: its clusters (confirmed or draft), each with its market (marketId, its draw's: a site's versions of one language share one map) and its main keywords, their variants, the p..."
-    },
-    {
-      "name": "draw_topic_map",
-      "title": "Draw topic map",
-      "group": "topic-authority-map",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "AI draws the topic map's draft clusters again from the saved keywords, the keywords the campaigns work on, Search Console's queries and the site's pages; confirmed clusters stay as they are, a draf..."
-    },
-    {
-      "name": "confirm_topic_map",
-      "title": "Confirm topic map",
-      "group": "topic-authority-map",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Confirms a market's draft clusters (get_workbench lists them as kind topic_map, a row a market, with its marketId): each keeps its pages and pillar as drawn and takes its baseline, and its open gap..."
-    },
-    {
-      "name": "update_topic_map",
-      "title": "Update topic map",
-      "group": "topic-authority-map",
-      "readOnly": false,
-      "featureGate": null,
-      "summary": "Changes the topic map as the owner does in the app, one action a call, and returns the map as get_topic_map does."
+      "summary": "Put a row of get_workbench's inbox off until the project's next Monday email, at its hour in its zone (snoozed until next week): until then it is out of the inbox, its count, nextStep and the Monda..."
     },
     {
       "name": "claim_campaign_target",

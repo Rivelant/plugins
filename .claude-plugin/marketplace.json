@@ -10,8 +10,8 @@
     {
       "name": "rivelant",
       "source": "./plugins/rivelant",
-      "version": "1.1.0",
-      "description": "Ground your AI assistant in live SEO and AI search visibility (AEO) data: keyword and competitor research, backlinks, site audits, Search Console and GA4, AEO Demand Maps, Topic Maps, and Autopilot campaigns. Starts with a one-time 600-credit signup trial and unified integer Credits.",
+      "version": "1.2.0",
+      "description": "Ground your AI assistant in live AI search visibility (AEO) and first-party search data: 4-layer AEO Demand Maps, citation audits, technical site audits, Search Console and GA4, and Autopilot campaigns with unified integer Credits.",
       "category": "SEO"
     }
   ]

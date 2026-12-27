@@ -1,7 +1,7 @@
 {
   "name": "rivelant",
-  "version": "1.1.0",
-  "description": "Research keywords and competitors, audit sites, track rankings and AI search visibility (AEO), manage Topic Maps and Autopilot campaigns, and use connected Search Console and GA4 data. Starts with a one-time 600-credit signup trial and unified integer Credits.",
+  "version": "1.2.0",
+  "description": "Audit sites, track AI search visibility (AEO / GEO), map 4-layer AEO Demand Maps, run Autopilot campaigns, and use connected Search Console and GA4 data with unified integer Credits.",
   "author": {
     "name": "Rivelant",
     "url": "https://rivelant.com"
@@ -10,49 +10,40 @@
   "repository": "https://github.com/Rivelant/plugins",
   "license": "MIT",
   "keywords": [
-    "seo",
     "aeo",
     "geo",
     "ai-visibility",
     "ai-search",
     "autopilot",
     "mcp",
-    "keyword-research",
-    "competitor-research",
-    "serp",
     "site-audit",
-    "backlinks",
     "search-console",
     "google-analytics",
-    "rank-tracking",
-    "topic-map",
-    "local-seo"
+    "seo"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Rivelant",
-    "shortDescription": "SEO and AI search visibility (AEO) made simple.",
-    "longDescription": "Get found on Google and recommended by AI.\n\nConnect Rivelant to give your AI assistant live SEO and AI search visibility (AEO) data grounded in your saved project context: keyword and competitor research, backlinks, technical site audits, Google Search Console and GA4 analytics, 4-layer AEO Demand Maps, unknown-question discovery, Topic Authority Maps, and Autopilot campaigns.\n\nNew accounts start with a one-time 600-credit signup trial, then scale with unified integer Credits across Starter, Growth, and Agency plans.",
+    "shortDescription": "AI search visibility (AEO) and growth autopilot made simple.",
+    "longDescription": "Get recommended and cited by AI.\n\nConnect Rivelant to give your AI assistant live AI search visibility (AEO) data grounded in your saved project context: 4-layer AEO Demand Maps, unknown-question discovery, AI citation diagnostics, technical site audits, Google Search Console and GA4 analytics, and Autopilot campaigns.\n\nScale across Starter, Growth, and Agency plans with unified integer Credits (1 Credit = $0.01).",
     "developerName": "Rivelant",
     "category": "Productivity",
     "capabilities": [
-      "Keyword and competitor research",
       "AI search visibility (AEO / GEO)",
       "AEO Demand Map and Question Radar",
       "Technical site audits and indexing",
       "Search Console and GA4 analytics",
-      "Topic Map and Autopilot campaigns"
+      "Autopilot campaigns and content publishing"
     ],
     "websiteURL": "https://rivelant.com",
     "privacyPolicyURL": "https://rivelant.com/privacy",
     "termsOfServiceURL": "https://rivelant.com/terms-and-conditions",
     "defaultPrompt": [
-      "Research keywords for my website and shortlist the best opportunities.",
-      "Audit my website and tell me what to fix first.",
       "Map buyer personas, scenarios, and AI search intents in my AEO Demand Map.",
       "Run an AI visibility audit to see why AI recommends competitors instead of us.",
-      "Review my Autopilot campaigns, Topic Map drafts, and what needs me this week.",
+      "Audit my website and tell me what to fix first.",
+      "Review my Autopilot campaigns and what needs me this week.",
       "Which pages are close to ranking in Search Console and converting in GA4?"
     ],
     "supportURL": "https://rivelant.com",
