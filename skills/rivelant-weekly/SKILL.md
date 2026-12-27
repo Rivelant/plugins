@@ -7,9 +7,9 @@ description: "Go through the owner's week in Rivelant: everything waiting for th
 
 ## Goal
 
-Clear the owner's "Needs you" list with them, one row at a time. It is the same list the app's dashboard and the Monday email show: articles to publish, day-28 calls, Autopilot's drafts and proposals, a topic map to confirm, a broken connection. Every row is a decision only the owner makes. Say in a line what the row is and what each choice does, preview the change, and act only on the user's yes.
+Clear the owner's "Needs you" list with them, one row at a time. It is the same list the app's dashboard and the Monday email show: articles to publish, day-28 calls, Autopilot's drafts and proposals, a broken connection. Every row is a decision only the owner makes. Say in a line what the row is and what each choice does, preview the change, and act only on the user's yes.
 
-This is a check-in, not research. When the user wants an audit, new research, or deeper configuration, hand off to that workflow skill (`seo-audit`, `keyword-research`, `autopilot-campaign`, `topic-map`, or `aeo-demand-map`) instead of doing it inline.
+This is a check-in, not research. When the user wants an audit, new research, or deeper configuration, hand off to that workflow skill (`seo-audit`, `autopilot-campaign`, `ai-visibility-audit`, or `aeo-demand-map`) instead of doing it inline.
 
 ## Project context
 
@@ -28,8 +28,6 @@ The project-context tools are free and shared with the app and other agents.
 - `decide_campaign_target`: the day-28 call: `keep`, `again` or `rollback`.
 - `get_autopilot`: inspect Autopilot's current pace, monthly spend cap, and publishing rules when explaining what an approval will do. Free.
 - `decide_autopilot_item`: the owner's call on an item Autopilot waits on.
-- `confirm_topic_map(projectId, marketId)`: confirms one market's draft topic clusters; their gaps become the topic campaign's work.
-- `get_topic_map` and `update_topic_map`: read the topic map, and change it as the owner does in the app (add, remove or restore a topic, give a keyword its own page, lock a page, set the pillar).
 - `defer_inbox_item(projectId, key)`: "next week". The row leaves the list until the next Monday email, then comes back on its own.
 - `get_search_console_performance`, `get_google_analytics_organic_overview`, and `get_search_opportunities`: free, read-only first-party checks when an inbox row flags a traffic drop (`traffic_drop` / `losing`) or when the owner asks how organic traffic moved this week.
 
@@ -59,10 +57,8 @@ For each row, in the inbox's order:
 | `target`, action `approve` | Let Autopilot write the proposal | `decide_autopilot_item` with the row's `proposalItemId`, `approve`. No preview: it hands the work to Autopilot at once, which spends credits (up to its monthly cap, if one is set). Say so and wait for the yes |
 | `target`, action `fix` | The website refused it | the `url`; `publicationError` says why |
 | `autopilot` | Approve or reject a draft, title, links or proposal; acknowledge a rollback | `decide_autopilot_item` with the row's `itemId`: `approve` or `reject`, or `acknowledge` when its `action` is `acknowledge`. `approve` on a draft, title or links previews first; on a proposal it starts Autopilot's paid writing at once, as above |
-| `topic_map` | Confirm the drafted topic map, changed first if the user wants | `get_topic_map` to show the drafts; changes the user asks for with `update_topic_map`; then `confirm_topic_map` with the market's `marketId`, one call per market |
-| `problem` `no_campaign` | Start the first campaign | what the row's line in `get_workbench` names: `create_quick_win_campaign`, or the `url` for a local campaign. The first campaign can switch Autopilot on, which spends credits: the user agrees first |
+| `problem` `no_campaign` | Start the first campaign | what the row's line in `get_workbench` names: `create_quick_win_campaign` or the `url`. The first campaign can switch Autopilot on, which spends credits: the user agrees first |
 | `setup`, or another `problem` | Finish setup or fix a connection | the tools the `setup` item names, else the `url`. An item marked "(uses credits)" (`credits: true`): say what it spends and wait for the yes before its first tool; `research_project_website` charges on the call, with no preview. Google and CMS sign-ins happen in the app: never attempt them |
-| `review_reply` | Post the reply drafted to a low-rated review | show the review and the draft, then the `url` |
 | `losing`, `topic_gap`, `merge_worse`, `ai_questions`, `site_health`, `measure_units` | Decided on its own page | the `url` |
 
 ### 3. Not this week

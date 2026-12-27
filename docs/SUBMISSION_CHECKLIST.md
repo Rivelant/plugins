@@ -31,15 +31,15 @@ Verify a clean OAuth login + `whoami` + `list_projects` round-trip from an exter
 
 Publishes `com.rivelant/rivelant` (feeding VS Code / GitHub Copilot, Windsurf, Zed, OpenCode, and downstream registries).
 
-- **Manifest**: `server.json` (schema `2025-12-11`, version `1.1.0`, remote `streamable-http` -> `https://app.rivelant.com/mcp`)
+- **Manifest**: `server.json` (schema `2025-12-11`, version `1.2.0`, remote `streamable-http` -> `https://app.rivelant.com/mcp`)
 - **Namespace verification**: DNS TXT or HTTPS well-known proof for `rivelant.com` (reverse DNS `com.rivelant`)
 
 ```sh
 # Install mcp-publisher CLI (macOS / Linux)
 brew install mcp-publisher
 
-# Clone the clean public repo at release tag v1.1.0
-git clone --branch v1.1.0 https://github.com/Rivelant/plugins.git /tmp/rivelant-mcp-publish
+# Clone the clean public repo at release tag v1.2.0
+git clone --branch v1.2.0 https://github.com/Rivelant/plugins.git /tmp/rivelant-mcp-publish
 cd /tmp/rivelant-mcp-publish
 
 # Authenticate namespace com.rivelant (DNS or HTTP challenge on rivelant.com)
@@ -53,7 +53,7 @@ mcp-publisher publish
 
 ## 2. Claude Code Official Plugins Directory (`anthropics/claude-plugins-official`)
 
-- **Source repo**: `https://github.com/Rivelant/plugins` (tag `v1.1.0`)
+- **Source repo**: `https://github.com/Rivelant/plugins` (tag `v1.2.0`)
 - **Plugin path**: `plugins/rivelant`
 - **Manifests**:
   - `.claude-plugin/marketplace.json`
@@ -65,10 +65,10 @@ mcp-publisher publish
   /plugin install rivelant@rivelant
   ```
 - **Prefilled description**:
-  > Ground your AI assistant in live SEO and AI search visibility (AEO) data: keyword and competitor research, backlinks, site audits, Search Console and GA4, AEO Demand Maps, Topic Maps, and Autopilot campaigns. Starts with a one-time 600-credit signup trial and unified integer Credits.
+  > Ground your AI assistant in live AI search visibility (AEO) and first-party search data: 4-layer AEO Demand Maps, citation audits, technical site audits, Search Console and GA4, and Autopilot campaigns with unified integer Credits.
 - **Reviewer notes**:
-  - Ships 16 guided SEO/AEO workflow skills and connects to the hosted Streamable HTTP MCP server at `https://app.rivelant.com/mcp` (full official Rivelant MCP tool surface; machine-readable catalog in `plugins/rivelant/mcp-tools.json`).
-  - Authenticates via standard MCP OAuth; new accounts receive a one-time 600-credit signup trial (provide reviewer test account credentials securely in the submission form).
+  - Ships 9 guided AEO and search workflow skills and connects to the hosted Streamable HTTP MCP server at `https://app.rivelant.com/mcp` (full official Rivelant MCP tool surface; machine-readable catalog in `plugins/rivelant/mcp-tools.json`).
+  - Authenticates via standard MCP OAuth (provide reviewer test account credentials securely in the submission form).
 
 ---
 
@@ -78,12 +78,12 @@ mcp-publisher publish
 - **Marketplace manifest**: `.cursor-plugin/marketplace.json`
 - **Plugin manifest**: `plugins/rivelant/.cursor-plugin/plugin.json`
 - **Logo**: `https://rivelant.com/rivelant-mark.png`
-- **Keywords**: `seo, aeo, geo, ai-visibility, ai-search, autopilot, mcp, keyword-research, competitor-research, serp, site-audit, backlinks, search-console, google-analytics, rank-tracking, topic-map, local-seo`
+- **Keywords**: `aeo, geo, ai-visibility, ai-search, autopilot, mcp, site-audit, search-console, google-analytics, seo`
 - **Prefilled description**:
-  > Research keywords and competitors, audit sites, track rankings and AI search visibility (AEO), manage Topic Maps and Autopilot campaigns, and use connected Search Console and GA4 data. Starts with a one-time 600-credit signup trial and unified integer Credits.
+  > Audit sites, track AI search visibility (AEO / GEO), map 4-layer AEO Demand Maps, run Autopilot campaigns, and use connected Search Console and GA4 data with unified integer Credits.
 - **Verification**:
   - Confirm OAuth prompt launches cleanly on first MCP tool call (`whoami` / `list_projects`).
-  - Confirm all 16 skills load from `plugins/rivelant/skills/`.
+  - Confirm all 9 skills load from `plugins/rivelant/skills/`.
 
 ---
 
@@ -93,17 +93,16 @@ mcp-publisher publish
 - **Marketplace manifest**: `.agents/plugins/marketplace.json`
 - **Plugin manifest**: `plugins/rivelant/.codex-plugin/plugin.json`
 - **Display name**: `Rivelant`
-- **Short description**: `SEO and AI search visibility (AEO) made simple.`
+- **Short description**: `AI search visibility (AEO) and growth autopilot made simple.`
 - **Category**: `Productivity`
 - **Privacy Policy**: `https://rivelant.com/privacy`
 - **Terms of Service**: `https://rivelant.com/terms-and-conditions`
 - **Support**: `support@rivelant.com`
 - **Starter prompts**:
-  - Research keywords for my website and shortlist the best opportunities.
-  - Audit my website and tell me what to fix first.
   - Map buyer personas, scenarios, and AI search intents in my AEO Demand Map.
   - Run an AI visibility audit to see why AI recommends competitors instead of us.
-  - Review my Autopilot campaigns, Topic Map drafts, and what needs me this week.
+  - Audit my website and tell me what to fix first.
+  - Review my Autopilot campaigns and what needs me this week.
   - Which pages are close to ranking in Search Console and converting in GA4?
 
 ---

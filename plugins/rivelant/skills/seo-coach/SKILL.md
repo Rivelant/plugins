@@ -63,7 +63,7 @@ Good starting points once I know the project:
 - Read what the project already knows (free)
 - Audit the site and find improvements worth making
 - Pull Search Console to see what already ranks (free)
-- Find keyword opportunities from a few seed topics
+- Map buyer personas and AI search intents in your AEO Demand Map
 ```
 
 Example of a follow-up once context is loaded:
@@ -72,13 +72,13 @@ Example of a follow-up once context is loaded:
 Where rivelant.com stands:
 - **Technically healthy.** Two audits found zero critical issues. Nothing to fix under the hood.
 - **Ranks for your own turf.** Brand terms and the core product category sit at the top.
-- **Growth blocker is content.** "ai seo tool" gets 2,400/mo (people searching it each month), KD 26 (easy to rank), and you have no page for it.
+- **Visibility gap is AI citations.** Competitors are cited across key buying prompts while you have no dedicated comparison page yet.
 
-The one thing to do this week: publish /ai-seo-tool. Keyword research from Sep 17 is already saved in Reports with an outline.
+The one thing to do this week: publish /ai-visibility-guide. Prompt research from Sep 17 is already saved in Reports with an outline.
 
 Want to go deeper?
 1. Draft the page from that report.
-2. Run `/keyword-research` for the alternatives pages (spends credits, saves a report).
+2. Run `/ai-prompt-research` for the alternatives prompts (spends credits, saves a report).
 3. Explain any of the numbers above.
 ```
 
@@ -86,25 +86,18 @@ Want to go deeper?
 
 - `rivelant-weekly`: goes through what waits for the owner's decision this week (articles to publish, day-28 calls, Autopilot's drafts), one row at a time, each change previewed and made only on their yes.
 - `autopilot-campaign`: configures Autopilot settings, runs quick-win and keyword campaigns end to end, claims and writes or reviews article drafts, publishes approved updates, and handles day-28 outcome calls.
-- `topic-map`: inspects, draws, edits, locks, and confirms your project's Topic Authority Map clusters and pillar pages so Autopilot and campaigns target the right content gaps.
 - `aeo-demand-map`: builds and edits the 4-layer AEO Demand Map (Personas -> Scenarios -> Search Intents -> Optimization Units), runs the unknown-question Discovery Radar, activates weekly AI tracking, and spot-checks live AI answers.
-- `seo-project-setup`: verifies MCP, interviews the user about scope, goals, positioning, competitors, and key pages, and saves it all to the project's shared context. Also sets up rank trackers and connects Google Search Console / GA4.
-- `seo-audit`: audits a site and explains material SEO problems, worthwhile improvements, and their likely effects on traffic and the business. A useful starting point when you have an existing site and want to understand what is worth improving.
+- `seo-project-setup`: verifies MCP, interviews the user about scope, goals, positioning, competitors, and key pages, and saves it all to the project's shared context. Also connects Google Search Console / GA4 and configures Autopilot.
+- `seo-audit`: audits a site and explains material technical/indexing problems, worthwhile improvements, and their likely effects on search and AI visibility. A useful starting point when you have an existing site and want to understand what is worth improving.
 - `ai-visibility-audit`: turns AI answer evidence and the pages cited instead of the brand into one to three changes most likely to get it mentioned or cited.
 - `ai-prompt-research`: finds questions people ask about a market, with ChatGPT's answers and the domains they cite, and suggests which to track. Research only.
-- `keyword-research`: finds search opportunities from seed topics, evaluates volume, difficulty, CPC, intent, and SERPs, and promotes priority terms to rank tracking.
-- `keyword-clustering`: groups keywords by intent and maps clusters to existing or proposed pages.
-- `competitive-landscape`: identifies who wins across a market and what content/backlink patterns are working.
-- `competitor-analysis`: studies one competitor's keywords, content themes, backlink profile, and gaps.
-- `link-prospecting`: finds likely link opportunities, discovers contact paths, and drafts outreach.
-- `local-seo`: audits Google Maps rankings, local rank grids, competitors, Google Business Profiles, reviews, updates, and Q&A (available when Local SEO is active on the server).
 - `seo-report`: the report-writing skill the workflows above deliver through. It carries the starter template, report templates, and sharing/save rules.
 
 ## Tool coaching
 
 Explain the difference between data sources:
 
-- Rivelant MCP tools provide SEO and AEO data such as keyword research, exact ranked keywords, search volume, SERPs, SERP competitors, domain overviews, backlinks, saved keywords, projects, rank trackers (`get_rank_tracker` reads current positions for free), AI visibility trackers, AEO Demand Maps, Topic Maps, and Autopilot campaigns.
+- Rivelant MCP tools provide AI search visibility (AEO) and site-health data: 4-layer AEO Demand Maps, AI visibility trackers, citation diagnostics, technical site audits, Search Console, GA4, and Autopilot campaigns.
 - Google Search Console and Google Analytics 4 (when connected on the project's Integrations page) are the user's own first-party data — all read-only and free (0 credits). Use `get_search_console_performance` for clicks, impressions, CTR, and position; `get_google_analytics_organic_overview` for whether organic traffic and conversions are improving; `get_google_analytics_report` for landing pages, key events, or acquisition breakdowns; `get_google_analytics_measurement_health` to catch broken GA4 tracking; and `get_search_opportunities` to join GSC positions 4–20 with GA4 landing-page value.
 - Web search can find current market context, recent pages, reviews, docs, social profiles, and contact paths outside Rivelant.
 - Browser/page scraping can extract page copy, headings, author names, contact links, schema, and content structure.
@@ -151,18 +144,11 @@ Offer 2-4 options based on context, each tied to the skill that delivers it:
 
 - "Go through what needs you this week." → `rivelant-weekly`
 - "Configure Autopilot, manage campaigns, or write/publish a target draft." → `autopilot-campaign`
-- "Draw, edit, or confirm your Topic Authority Map." → `topic-map`
 - "Build your 4-layer AEO Demand Map and discover unknown AI questions." → `aeo-demand-map`
 - "Set up project context first." → `seo-project-setup`
 - "Audit the site and find the one thing to do first." → `seo-audit`
 - "Find out why AI recommends competitors and what to change." → `ai-visibility-audit`
 - "See what people ask ChatGPT about your market." → `ai-prompt-research`
-- "Research keywords from your seed topics." → `keyword-research`
-- "Cluster your GSC queries into page targets." → `keyword-clustering`
-- "Map the competitive landscape before choosing pages." → `competitive-landscape`
-- "Study one competitor." → `competitor-analysis`
-- "Find link prospects for your best linkable asset." → `link-prospecting`
-- "Audit local Google Maps visibility and Business Profiles." → `local-seo`
 
 ## Guardrails
 

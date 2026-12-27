@@ -9,7 +9,7 @@ description: Configure Rivelant Autopilot, launch and manage quick-win or keywor
 
 Operate Rivelant's end-to-end execution loop safely: configure Autopilot pace, spend caps, and publishing rules; launch and manage quick-win and keyword campaigns; queue targets to Autopilot or write and review drafts directly as the agent; publish verified updates to the connected CMS; and judge day-28 outcomes (`keep`, `again`, or `rollback`).
 
-For a lightweight weekly owner check-in that clears only the "Needs you" inbox one item at a time, use `rivelant-weekly`. For Topic Authority Map editing, use `topic-map`.
+For a lightweight weekly owner check-in that clears only the "Needs you" inbox one item at a time, use `rivelant-weekly`. For 4-layer AEO Demand Map editing, use `aeo-demand-map`.
 
 ## Project context
 
@@ -35,12 +35,16 @@ The project-context tools are free and shared with the app and other agents.
 - `get_campaign_target`: inspect one target's full brief, round state, AI review verdict, unanswered `[[ask:]]` questions, clicks measured, and day-28 result (`details: true` adds competitor page, Search Console queries, and AI answers). Free.
 - `create_quick_win_campaign`: start or refresh a market's free quick-win campaign from Search Console pages ranking 8–20 with low CTR. Note: creating a project's first campaign can switch Autopilot on at default levels where the plan allows it — get the owner's yes first if Autopilot is currently off.
 - `create_keyword_campaign`: turn researched or saved keywords into a ready keyword campaign (one article per keyword, deduplicated). Two-step flow: call once without `confirm` to inspect kept vs. skipped keywords, then call with `confirm: true`. Free.
-- `queue_campaign_targets`: hand ready backlog targets to Autopilot (requires Growth or Agency with Autopilot on). Full Autopilot article generation charges **500 unified credits** (1 free re-edit, then 100 credits per additional rewrite; no separate article quota), and handed keywords join weekly rank tracking. Always call once without `confirm` to preview, then with `confirm: true` after approval.
+- `queue_campaign_targets`: hand ready backlog targets to Autopilot (requires Growth or Agency with Autopilot on). Full Autopilot article generation charges **500 unified credits** (1 free re-edit, then 100 credits per additional rewrite; no separate article quota). Always call once without `confirm` to preview, then with `confirm: true` after approval.
 - `update_campaign_target`: set priority or move a target between `backlog`, `paused`, and `dismissed`, or release a claimed target back to the backlog. Free.
 - `set_campaign_state`: end an active/failed campaign (retiring unstarted backlog while running rounds continue to day 28) or reopen an ended campaign. Supports `preview: true`. Free.
 - `delete_campaign`: permanently delete a campaign that never did any work or charged any credits. Two-step preview -> `confirm: true` flow. Free.
 
-### Agent Drafting, Review, Publishing & Day-28 Calls
+### Agent Drafting, Content Assets, Experience Library, Review & Publishing
+- `list_content_assets`: list project content documents (AEO briefs, drafts, approved revisions, and live pages) with stage, keyword, linked URL, version, and campaign references. Free.
+- `write_article_draft`: trigger full AI article drafting (or live-page refresh) on an accepted content document using project context, Experience Library cards, and SERP research, followed by an automatic AI pre-review self-check. Spends unified integer credits (500 credits per full article); confirm credit spend first.
+- `get_ai_review` and `run_ai_review`: read or run Rivelant's AI pre-review (facts, writing rules, SEO, brief coverage, cannibalization, and quoted improvement notes) on a document or revision. Uses no extra credits.
+- `list_experience_cards` and `add_experience_note`: list first-hand brand evidence cards in the Experience Library or add a new owner/customer note that AI splits into tagged evidence cards for future drafts. Uses no user credits.
 - `claim_campaign_target`: claim a blog target to write directly (taking it over from Autopilot if needed) and obtain its `documentId`. Free (0 credits).
 - `get_campaign_target_draft`: read the target's current draft title, excerpt, markdown body, `version`, `revisionId`, unanswered `[[ask:]]` questions, and latest AI review. Free.
 - `save_campaign_target_draft`: save the full updated `title`, `excerpt`, and markdown `content` with optimistic locking (`version`). Free (0 credits).
@@ -61,7 +65,7 @@ The project-context tools are free and shared with the app and other agents.
 
 1. Call `list_campaigns` to avoid duplicates.
 2. **Quick wins (Search Console)**: confirm Search Console is connected, warn if this is the first campaign and would turn Autopilot on, then call `create_quick_win_campaign`.
-3. **Keyword campaign**: pull vetted keywords from `list_saved_keywords` or `keyword-research`, call `create_keyword_campaign` without `confirm`, show which targets will be created vs. skipped, and confirm with `confirm: true`.
+3. **Keyword campaign**: pick vetted target queries from Search Console or AEO Demand Map intents, call `create_keyword_campaign` without `confirm`, show which targets will be created vs. skipped, and confirm with `confirm: true`.
 4. **Prioritize & queue**: inspect the board with `get_campaign`. Use `update_campaign_target` to prioritize, pause, or dismiss targets. When handing targets to Autopilot, preview with `queue_campaign_targets` (without `confirm`), state the unified credit cost (**500 credits per full article** + weekly rank checks), and confirm only after explicit approval.
 5. **Lifecycle cleanup**: use `set_campaign_state` (`preview: true` first) to end/reopen campaigns, or `delete_campaign` (preview -> `confirm: true`) only for untouched campaigns that never spent credits.
 

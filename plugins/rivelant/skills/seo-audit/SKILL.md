@@ -9,7 +9,7 @@ description: "Audit a website, investigate its real search opportunities, and de
 
 Find the work that would most improve a site's useful organic traffic, then explain it so a non-expert can act on it. Research broadly; recommend selectively. The report leads with one to three recommendations that either capture meaningfully more qualified search demand or stop a real loss.
 
-Use this when asked for an SEO audit or review of a domain, especially for a shareable report. For expert-facing analysis of a competitor or market, use `competitor-analysis` or `competitive-landscape` instead.
+Use this when asked for a technical site audit or review of a domain, especially for a shareable report. For AI citation and competitor visibility analysis, use `ai-visibility-audit` instead.
 
 ## Inputs and project context
 
@@ -27,11 +27,7 @@ Deliver through the `seo-report` skill, saving with `skill: "seo-audit"`. If tha
 - `run_site_audit`, then `get_audit_status` (wait a minute or two between checks), `get_audit_issues`, `get_audit_pages`. Leave Lighthouse off unless the user asked for performance depth. Crawl reads are free.
 - `inspect_urls`: when Search Console is connected, inspect Google's live index coverage, last crawl time, declared vs. Google-selected canonical, and rich-results status for up to 10 high-priority URLs. Free.
 - `get_google_analytics_measurement_health`: when GA4 is connected, verify data streams, web measurement IDs, enhanced measurement, and key events so you do not mistake broken tracking for an SEO traffic drop. Free.
-- `get_backlinks_overview` and `get_domain_overview`: orientation only. Provider traffic and keyword counts are estimates with no single observation date; they are not measured visits.
-- `get_ranked_keywords`: which queries send which pages traffic. Start with one domain-level call with `resultTypes: ["organic"]`; use `scope: "exact_url"` for the specific pages you compare. A page missing from a limited domain sample is not proof it has no rankings. Ranking rows carry their own `last_updated_time`; keyword metric dates are not ranking dates.
-- `get_serp_results`: the live check behind every ranking claim in the report. The returned `rank` counts every result block, so count organic (unpaid) listings yourself and report the spot with its page, ten spots per page: "#10 (page 1)", "#11 (page 2)". Request depth 20; a page not seen is "not in the first 20 results". Record the exact query, country, language, date, how many organic listings came back, and the matching URL; those details go in the evidence appendix, not the tables. A failed lookup is unknown, not "not in the first 20 results".
 - `get_search_console_performance`: when connected, first-party clicks and impressions separate low visibility from low click-through. Missing access is a coverage gap, not a blocker.
-- `get_keyword_metrics` and `research_keywords`: demand for the queries a candidate page targets. One focused metrics batch usually suffices; one research call with 1–3 seeds when a demand gap could change the decision.
 - Web reading (fetch, scrape, or search): the site's own pages, sitemap, the leading results for a query, and competitor pages.
 
 Research until another lookup is unlikely to change which opportunities lead. Respect an explicit user budget and say which comparison it prevented.
@@ -40,7 +36,7 @@ Research until another lookup is unlikely to change which opportunities lead. Re
 
 ### 1. Orient
 
-`whoami`, resolve the project, check `list_site_audits` to reuse a very recent completed crawl (or start `run_site_audit`; delete old audits with `delete_site_audit` only if the user asks to free capacity). While it crawls: backlinks overview, domain overview, the domain-level ranked-keyword sample, GA4 measurement health (`get_google_analytics_measurement_health` when connected), and the sitemap plus navigation. Write down the site's page families from the sitemap, not just the crawl sample: product, pricing, comparison or alternative, tools and templates, guides, categories, services, locations, whatever the site actually has.
+`whoami`, resolve the project, check `list_site_audits` to reuse a very recent completed crawl (or start `run_site_audit`; delete old audits with `delete_site_audit` only if the user asks to free capacity). While it crawls: Search Console performance (`get_search_console_performance`), GA4 measurement health (`get_google_analytics_measurement_health` when connected), and the sitemap plus navigation. Write down the site's page families from the sitemap, not just the crawl sample: product, pricing, comparison or alternative, tools and templates, guides, categories, services, locations, whatever the site actually has.
 
 If the crawl is broken or nearly empty (certificate error, 5xx, one page), investigate before anything else. Check redirects and certificate variants yourself and search for the business; a dead domain with a live successor flips the whole recommendation to "redirect the old domain".
 
@@ -138,6 +134,6 @@ Skeleton for one recommendation and the checked table (keep the `seo-report` CSS
 - Gloss each term of art in plain English on first use: canonical, meta description, crawler, 301, structured data.
 - Observations are not causes. Similar content plus uneven rankings, a crawler warning, or missing provider rows never prove a penalty, an indexing exclusion, or the reason a page ranks where it does.
 - Retrieval date is not observation date. Say when a ranking was observed, or say unknown.
-- Missing backlink or ranking data means "no recorded data", not a problem.
+- Missing crawl, Search Console, or GA4 data means "no recorded data", not a problem.
 - Treat difficulty and volume as inputs, not goals. A small query can matter to a high-value business; an easy one is not automatically worthwhile.
 - Separate what the tools reported from what you verified yourself, and say both in the closing section.

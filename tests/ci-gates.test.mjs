@@ -193,6 +193,8 @@ describe('Gate 2: Brand & Pure-AEO Copy Redlines', () => {
     { phrase: 'trial trap', ruleId: 'COPY_REDLINE_TRIAL_TRAP', file: 'README.md' },
     { phrase: 'Founding 20', ruleId: 'COPY_REDLINE_FOUNDING_20', file: 'README.md' },
     { phrase: '600 free credits', ruleId: 'COPY_REDLINE_FREE_CREDITS', file: 'README.md' },
+    { phrase: 'one-time 600-credit signup trial', ruleId: 'COPY_REDLINE_SIGNUP_TRIAL', file: 'README.md' },
+    { phrase: '600-credit signup trial', ruleId: 'COPY_REDLINE_SIGNUP_TRIAL', file: 'plugin.json' },
     { phrase: 'Start free', ruleId: 'COPY_REDLINE_START_FREE', file: 'README.md' },
     {
       phrase: 'Honest engineering reality: limited coverage',
@@ -220,7 +222,7 @@ describe('Gate 2: Brand & Pure-AEO Copy Redlines', () => {
     withTempFixture(
       {
         'README.md':
-          '# Rivelant\nSEO and AI search visibility (AEO) made simple.\nEvery new account starts with a one-time 600-credit signup trial and unified integer Credits.\n',
+          '# Rivelant\nAI search visibility (AEO) and growth autopilot made simple.\nChoose Starter, Growth, or Agency plans with unified integer Credits.\n',
       },
       (dir) => {
         const result = runBrandCopyRedlineGate(dir);
@@ -410,6 +412,49 @@ describe('Gate 3: Manifest, Skill Frontmatter & Zero-Secret Integrity', () => {
         assertViolation(result, 'SECRET_PRIVATE_KEY', 'd.txt');
         assertViolation(result, 'SECRET_INTERNAL_EMAIL', 'e.md');
         assertViolation(result, 'SECRET_HARDCODED_PASSWORD', 'f.yaml');
+      },
+    );
+  });
+
+  it('RED TEST: rejects deleted legacy SEO/Local MCP tools in SKILL.md and mcp-tools.json', () => {
+    withTempFixture(
+      {
+        'skills/seo-audit/SKILL.md':
+          '---\nname: seo-audit\ndescription: Audit website health and check crawl issues.\n---\n# Site Audit\nCall `get_backlinks_overview` or `get_local_rank_grid`.\n',
+        'plugins/rivelant/mcp-tools.json': JSON.stringify({
+          schemaVersion: '1.0.0',
+          pluginVersion: '1.2.0',
+          mcpUrl: 'https://app.rivelant.com/mcp',
+          totalTools: 2,
+          defaultRegisteredTools: 2,
+          featureGatedTools: 0,
+          groups: [{ id: 'core', label: 'Core', toolCount: 2 }],
+          tools: [
+            { name: 'whoami', group: 'core', summary: 'Check account.' },
+            { name: 'research_keywords', group: 'core', summary: 'Legacy keyword tool.' },
+          ],
+        }),
+      },
+      (dir) => {
+        const result = runManifestSkillSecretGate(dir);
+        assertViolation(result, 'LEGACY_MCP_TOOL_REFERENCE', 'skills/seo-audit/SKILL.md');
+        assertViolation(result, 'LEGACY_MCP_TOOL_REFERENCE', 'plugins/rivelant/mcp-tools.json');
+      },
+    );
+  });
+
+  it('RED TEST: rejects retired legacy SEO/Local skill directories', () => {
+    withTempFixture(
+      {
+        'skills/keyword-research/SKILL.md':
+          '---\nname: keyword-research\ndescription: Legacy keyword research skill.\n---\n# Legacy\n',
+        'plugins/rivelant/skills/local-seo/SKILL.md':
+          '---\nname: local-seo\ndescription: Legacy local SEO skill.\n---\n# Legacy\n',
+      },
+      (dir) => {
+        const result = runManifestSkillSecretGate(dir);
+        assertViolation(result, 'RETIRED_SKILL_PRESENT', 'skills/keyword-research');
+        assertViolation(result, 'RETIRED_SKILL_PRESENT', 'plugins/rivelant/skills/local-seo');
       },
     );
   });
